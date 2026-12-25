@@ -47,6 +47,9 @@ class _WeekScreenState extends State<WeekScreen> with Acting {
     final me = state.me!;
     final week = state.week;
 
+    if (me.suspended) {
+      return StateScreen(icon: Icons.pause_circle_outline_rounded, title: l.suspendedTitle, body: l.suspendedBody);
+    }
     if (!me.city.open) return _CityWaiting(city: me.city, onRefresh: state.refresh);
     if (week == null) {
       return state.weekFailed

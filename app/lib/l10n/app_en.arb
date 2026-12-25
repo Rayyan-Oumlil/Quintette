@@ -238,6 +238,8 @@
   "markedAbsent": "You were marked as absent.",
   "contest": "That’s a mistake",
   "contested": "Correction saved.",
+  "suspendedTitle": "Your account is suspended",
+  "suspendedBody": "Someone from the team paused your groups after a report.",
   "takeBreak": "Take a break",
   "breakTitle": "Take a break?",
   "breakBody": "We stop suggesting groups. Come back whenever you want, nothing is lost.",
@@ -254,7 +256,7 @@
   "deleteAccount": "Delete my account",
   "deleteTitle": "Delete your account?",
   "deleteBody": "We erase your profile, choices and messages. Your group sees that your seat is open.",
-  "deleteReports": "An open report is kept until it’s handled.",
+  "deleteReports": "A report that is still open, or that is about you, is kept until 24 months after it is closed, with no link to your account.",
   "deleteConfirm": "I understand this is permanent.",
   "keepAccount": "Keep my account",
   "demoNotice": "Demo, invented people.",
@@ -267,5 +269,13 @@
   "youAndOthers": "You and {n} others",
   "today": "Today",
   "addressLater": "You get the address once you confirm.",
-  "chat": "Messages"
+  "chat": "Messages",
+  "emailReminders": "Email reminders",
+  "emailRemindersOn": "On",
+  "emailRemindersOff": "Off",
+  "emailRemindersOnBody": "Your invitation, the check the day before and the question afterwards.",
+  "emailRemindersOffBody": "Remember to open the app on Monday at noon and the day before a meetup, or you may lose your seat.",
+  "emailRemindersAlways": "We always write to you if a meetup is cancelled or something affects your account.",
+  "privacyPolicy": "Privacy policy",
+  "privacyPolicySoon": "The policy is not published yet."
 }

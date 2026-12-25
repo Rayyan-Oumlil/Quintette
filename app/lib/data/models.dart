@@ -34,6 +34,8 @@ class Me {
     required this.university,
     required this.city,
     this.pausedUntil,
+    this.suspended = false,
+    this.emailReminders = true,
   });
 
   Me.fromJson(Map<String, dynamic> json)
@@ -47,6 +49,8 @@ class Me {
           university: json['university'],
           city: City.fromJson(json['city']),
           pausedUntil: json['paused_until'] == null ? null : DateTime.parse(json['paused_until']),
+          suspended: json['suspended'],
+          emailReminders: json['email_reminders'],
         );
 
   final String id;
@@ -56,6 +60,10 @@ class Me {
   final bool womenOnly;
   final bool onBreak;
   final DateTime? pausedUntil;
+
+  /// Someone from the team stopped this person's matching after a report.
+  final bool suspended;
+  final bool emailReminders;
   final String university;
   final City city;
 }

@@ -798,6 +798,13 @@ class L10nEn extends L10n {
   String get contested => 'Correction saved.';
 
   @override
+  String get suspendedTitle => 'Your account is suspended';
+
+  @override
+  String get suspendedBody =>
+      'Someone from the team paused your groups after a report.';
+
+  @override
   String get takeBreak => 'Take a break';
 
   @override
@@ -850,7 +857,8 @@ class L10nEn extends L10n {
       'We erase your profile, choices and messages. Your group sees that your seat is open.';
 
   @override
-  String get deleteReports => 'An open report is kept until it’s handled.';
+  String get deleteReports =>
+      'A report that is still open, or that is about you, is kept until 24 months after it is closed, with no link to your account.';
 
   @override
   String get deleteConfirm => 'I understand this is permanent.';
@@ -892,4 +900,31 @@ class L10nEn extends L10n {
 
   @override
   String get chat => 'Messages';
+
+  @override
+  String get emailReminders => 'Email reminders';
+
+  @override
+  String get emailRemindersOn => 'On';
+
+  @override
+  String get emailRemindersOff => 'Off';
+
+  @override
+  String get emailRemindersOnBody =>
+      'Your invitation, the check the day before and the question afterwards.';
+
+  @override
+  String get emailRemindersOffBody =>
+      'Remember to open the app on Monday at noon and the day before a meetup, or you may lose your seat.';
+
+  @override
+  String get emailRemindersAlways =>
+      'We always write to you if a meetup is cancelled or something affects your account.';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get privacyPolicySoon => 'The policy is not published yet.';
 }

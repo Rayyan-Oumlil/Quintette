@@ -1522,6 +1522,18 @@ abstract class L10n {
   /// **'Correction enregistrée.'**
   String get contested;
 
+  /// No description provided for @suspendedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton compte est suspendu'**
+  String get suspendedTitle;
+
+  /// No description provided for @suspendedBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une personne de l’équipe a mis tes groupes en pause après un signalement.'**
+  String get suspendedBody;
+
   /// No description provided for @takeBreak.
   ///
   /// In fr, this message translates to:
@@ -1621,7 +1633,7 @@ abstract class L10n {
   /// No description provided for @deleteReports.
   ///
   /// In fr, this message translates to:
-  /// **'Un signalement en cours est gardé le temps de le traiter.'**
+  /// **'Un signalement encore ouvert, ou qui parle de toi, est gardé jusqu’à 24 mois après sa fermeture, sans lien avec ton compte.'**
   String get deleteReports;
 
   /// No description provided for @deleteConfirm.
@@ -1701,6 +1713,54 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Messages'**
   String get chat;
+
+  /// No description provided for @emailReminders.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappels par courriel'**
+  String get emailReminders;
+
+  /// No description provided for @emailRemindersOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activés'**
+  String get emailRemindersOn;
+
+  /// No description provided for @emailRemindersOff.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactivés'**
+  String get emailRemindersOff;
+
+  /// No description provided for @emailRemindersOnBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton invitation, la confirmation de la veille et la question d’après sortie.'**
+  String get emailRemindersOnBody;
+
+  /// No description provided for @emailRemindersOffBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pense à ouvrir l’app lundi midi et la veille d’une sortie, sinon tu peux perdre ta place.'**
+  String get emailRemindersOffBody;
+
+  /// No description provided for @emailRemindersAlways.
+  ///
+  /// In fr, this message translates to:
+  /// **'On t’écrit toujours si une sortie est annulée ou si quelque chose touche ton compte.'**
+  String get emailRemindersAlways;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Politique de confidentialité'**
+  String get privacyPolicy;
+
+  /// No description provided for @privacyPolicySoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'La politique n’est pas encore publiée.'**
+  String get privacyPolicySoon;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

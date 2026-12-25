@@ -172,7 +172,7 @@ void main() {
     await tester.tap(find.byTooltip(fr.back));
     await r.settle();
     for (final row in [
-      fr.settingsProfile, fr.appLanguage, fr.pastMeetups, fr.takeBreak, fr.blockedPeople, fr.myReports,
+      fr.settingsProfile, fr.appLanguage, fr.emailReminders, fr.pastMeetups, fr.takeBreak, fr.blockedPeople, fr.myReports,
       fr.privacy, fr.deleteAccount,
     ]) {
       await r.tap(row);
@@ -291,6 +291,19 @@ void main() {
     r.sees(fr.declinedTitle);
     expect((await tester.runAsync(r.demo.getReports))!.length, 1);
     expect((await tester.runAsync(r.demo.getBlocked))!.single.firstName, 'Mateo');
+  });
+
+  testWidgets('email reminders can be turned off and stay off', (tester) async {
+    final r = Robot(tester, fr);
+    await r.launch();
+    await r.signUp();
+    await r.tap(fr.tabProfile);
+    await r.tap(fr.emailReminders);
+    await r.tap(fr.emailRemindersOff);
+    await tester.tap(find.byTooltip(fr.back));
+    await r.settle();
+    r.sees(fr.emailRemindersOff);
+    expect((await tester.runAsync(r.demo.getMe))!.emailReminders, isFalse);
   });
 
   testWidgets('deleting the account needs a tick and goes back to the start', (tester) async {

@@ -34,6 +34,7 @@ abstract class Backend {
   Future<void> saveProfile(ProfileDraft draft, {required String locale});
   Future<void> setBreak(bool on);
   Future<void> setLocale(String locale);
+  Future<void> setEmailReminders(bool on);
 
   Future<List<Slot>> getWeek();
   Future<void> saveChoices(Set<String> slotIds, Set<String> activities);

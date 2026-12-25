@@ -1,7 +1,9 @@
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import 'config.dart';
 import 'data/backend.dart';
 import 'data/models.dart';
 import 'drawings.dart';
@@ -1156,3 +1158,20 @@ void toast(BuildContext context, String text) =>
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(text)));
+
+/// Opens the privacy policy in the app's language.
+class PrivacyLink extends StatelessWidget {
+  const PrivacyLink({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L10n.of(context);
+    return AppButton(
+      l.privacyPolicy,
+      kind: ButtonKind.text,
+      onPressed: () => privacyUrl.isEmpty
+          ? toast(context, l.privacyPolicySoon)
+          : launchUrl(Uri.parse(privacyUrl.replaceAll('{lang}', l.localeName))),
+    );
+  }
+}

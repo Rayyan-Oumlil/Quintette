@@ -6,37 +6,37 @@ import '../config.dart';
 import 'backend.dart';
 import 'models.dart';
 
+/// Turns every failure into a [BackendException].
+Future<T> guardBackend<T>(Future<T> Function() run) async {
+  try {
+    return await run();
+  } on PostgrestException catch (e) {
+    // P0001 is raised by our own functions, with the code as its message.
+    throw BackendException(e.code == 'P0001' ? e.message : 'unknown');
+  } on AuthRetryableFetchException {
+    throw BackendException('offline');
+  } on AuthException catch (e) {
+    throw BackendException(switch (e.code) {
+      _ when e.message.contains('unknown_domain') => 'unknown_domain',
+      'otp_expired' || 'mfa_verification_failed' => 'bad_code',
+      'otp_disabled' || 'signup_disabled' || 'user_not_found' => 'no_account',
+      'over_email_send_rate_limit' || 'over_request_rate_limit' => 'slow_down',
+      _ => 'unknown',
+    });
+  } on BackendException {
+    rethrow;
+  } on Exception {
+    throw BackendException('offline');
+  }
+}
+
 class SupabaseBackend extends Backend {
   SupabaseBackend(this._client);
 
   final SupabaseClient _client;
 
-  /// Turns every failure into a [BackendException].
-  Future<T> _guard<T>(Future<T> Function() run) async {
-    try {
-      return await run();
-    } on PostgrestException catch (e) {
-      // P0001 is raised by our own functions, with the code as its message.
-      throw BackendException(e.code == 'P0001' ? e.message : 'unknown');
-    } on AuthRetryableFetchException {
-      throw BackendException('offline');
-    } on AuthException catch (e) {
-      throw BackendException(switch (e.code) {
-        _ when e.message.contains('unknown_domain') => 'unknown_domain',
-        'otp_expired' => 'bad_code',
-        'otp_disabled' || 'signup_disabled' || 'user_not_found' => 'no_account',
-        'over_email_send_rate_limit' || 'over_request_rate_limit' => 'slow_down',
-        _ => 'unknown',
-      });
-    } on BackendException {
-      rethrow;
-    } on Exception {
-      throw BackendException('offline');
-    }
-  }
-
   Future<dynamic> _call(String name, [Map<String, dynamic>? params]) =>
-      _guard(() async => await _client.rpc(name, params: params));
+      guardBackend(() async => await _client.rpc(name, params: params));
 
   Future<List<T>> _list<T>(String name, T Function(Map<String, dynamic>) parse) async =>
       [for (final item in await _call(name) as List) parse(item as Map<String, dynamic>)];
@@ -54,14 +54,14 @@ class SupabaseBackend extends Backend {
 
   @override
   Future<void> sendCode(String email, {required bool newAccount}) =>
-      _guard(() => _client.auth.signInWithOtp(email: email, shouldCreateUser: newAccount));
+      guardBackend(() => _client.auth.signInWithOtp(email: email, shouldCreateUser: newAccount));
 
   @override
   Future<void> verifyCode(String email, String code) =>
-      _guard(() => _client.auth.verifyOTP(email: email, token: code, type: OtpType.email));
+      guardBackend(() => _client.auth.verifyOTP(email: email, token: code, type: OtpType.email));
 
   @override
-  Future<void> signOut() => _guard(() => _client.auth.signOut());
+  Future<void> signOut() => guardBackend(() => _client.auth.signOut());
 
   @override
   Future<void> requestSignupHelp({required String email, required String university, required String kind}) =>
@@ -89,6 +89,9 @@ class SupabaseBackend extends Backend {
 
   @override
   Future<void> setLocale(String locale) => _call('set_locale', {'p_locale': locale});
+
+  @override
+  Future<void> setEmailReminders(bool on) => _call('set_email_reminders', {'p_on': on});
 
   @override
   Future<List<Slot>> getWeek() => _list('get_week', Slot.fromJson);
@@ -175,6 +178,6 @@ class SupabaseBackend extends Backend {
   Future<void> deleteMyAccount() async {
     await _call('delete_my_account');
     // The account is gone, so only the copy of the session on this phone is left.
-    await _guard(() => _client.auth.signOut(scope: SignOutScope.local));
+    await guardBackend(() => _client.auth.signOut(scope: SignOutScope.local));
   }
 }

@@ -281,6 +281,7 @@ class _ConsentScreenState extends State<ConsentScreen> with Acting {
           ],
         ),
         SupportText(l.consentDelete, small: true),
+        const PrivacyLink(),
       ],
     );
   }

@@ -21,3 +21,7 @@ insert into public.profiles (id, first_name, university_id, languages, interests
 select private.create_slots();
 insert into public.availabilities (profile_id, slot_id, activities)
 select p.id, s.id, '{coffee}' from public.profiles p, public.slots s;
+
+-- Emails go to the local mailbox at http://127.0.0.1:54324.
+select vault.create_secret('http://kong:8000/functions/v1/send-emails', 'send_emails_url');
+select vault.create_secret('local-only', 'send_emails_key');

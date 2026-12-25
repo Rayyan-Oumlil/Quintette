@@ -802,6 +802,13 @@ class L10nFr extends L10n {
   String get contested => 'Correction enregistrée.';
 
   @override
+  String get suspendedTitle => 'Ton compte est suspendu';
+
+  @override
+  String get suspendedBody =>
+      'Une personne de l’équipe a mis tes groupes en pause après un signalement.';
+
+  @override
   String get takeBreak => 'Prendre une pause';
 
   @override
@@ -855,7 +862,7 @@ class L10nFr extends L10n {
 
   @override
   String get deleteReports =>
-      'Un signalement en cours est gardé le temps de le traiter.';
+      'Un signalement encore ouvert, ou qui parle de toi, est gardé jusqu’à 24 mois après sa fermeture, sans lien avec ton compte.';
 
   @override
   String get deleteConfirm => 'Je comprends que c’est définitif.';
@@ -897,4 +904,31 @@ class L10nFr extends L10n {
 
   @override
   String get chat => 'Messages';
+
+  @override
+  String get emailReminders => 'Rappels par courriel';
+
+  @override
+  String get emailRemindersOn => 'Activés';
+
+  @override
+  String get emailRemindersOff => 'Désactivés';
+
+  @override
+  String get emailRemindersOnBody =>
+      'Ton invitation, la confirmation de la veille et la question d’après sortie.';
+
+  @override
+  String get emailRemindersOffBody =>
+      'Pense à ouvrir l’app lundi midi et la veille d’une sortie, sinon tu peux perdre ta place.';
+
+  @override
+  String get emailRemindersAlways =>
+      'On t’écrit toujours si une sortie est annulée ou si quelque chose touche ton compte.';
+
+  @override
+  String get privacyPolicy => 'Politique de confidentialité';
+
+  @override
+  String get privacyPolicySoon => 'La politique n’est pas encore publiée.';
 }

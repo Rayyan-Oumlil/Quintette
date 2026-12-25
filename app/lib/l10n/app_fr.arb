@@ -454,6 +454,8 @@
   "markedAbsent": "Une absence est notée à ton nom.",
   "contest": "C’est une erreur",
   "contested": "Correction enregistrée.",
+  "suspendedTitle": "Ton compte est suspendu",
+  "suspendedBody": "Une personne de l’équipe a mis tes groupes en pause après un signalement.",
   "takeBreak": "Prendre une pause",
   "breakTitle": "Faire une pause?",
   "breakBody": "On arrête de te proposer des groupes. Tu reviens quand tu veux, rien n’est perdu.",
@@ -470,7 +472,7 @@
   "deleteAccount": "Supprimer mon compte",
   "deleteTitle": "Supprimer ton compte?",
   "deleteBody": "On efface ton profil, tes choix et tes messages. Ton groupe voit que ta place est libre.",
-  "deleteReports": "Un signalement en cours est gardé le temps de le traiter.",
+  "deleteReports": "Un signalement encore ouvert, ou qui parle de toi, est gardé jusqu’à 24 mois après sa fermeture, sans lien avec ton compte.",
   "deleteConfirm": "Je comprends que c’est définitif.",
   "keepAccount": "Garder mon compte",
   "demoNotice": "Démo, personnes inventées.",
@@ -490,5 +492,13 @@
   },
   "today": "Aujourd’hui",
   "addressLater": "L’adresse arrive quand tu confirmes.",
-  "chat": "Messages"
+  "chat": "Messages",
+  "emailReminders": "Rappels par courriel",
+  "emailRemindersOn": "Activés",
+  "emailRemindersOff": "Désactivés",
+  "emailRemindersOnBody": "Ton invitation, la confirmation de la veille et la question d’après sortie.",
+  "emailRemindersOffBody": "Pense à ouvrir l’app lundi midi et la veille d’une sortie, sinon tu peux perdre ta place.",
+  "emailRemindersAlways": "On t’écrit toujours si une sortie est annulée ou si quelque chose touche ton compte.",
+  "privacyPolicy": "Politique de confidentialité",
+  "privacyPolicySoon": "La politique n’est pas encore publiée."
 }

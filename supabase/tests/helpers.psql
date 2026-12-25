@@ -26,6 +26,13 @@ begin
     json_build_object('sub', pg_temp.uid(n), 'role', 'authenticated', 'aal', 'aal1')::text, true);
   perform set_config('role', 'authenticated', true);
 end $$;
+-- An admin who has passed the second sign-in step.
+create function pg_temp.act_as_admin(n int) returns void language plpgsql as $$
+begin
+  perform pg_temp.act_as(n);
+  perform set_config('request.jwt.claims',
+    json_build_object('sub', pg_temp.uid(n), 'role', 'authenticated', 'aal', 'aal2')::text, true);
+end $$;
 create function pg_temp.act_as_owner() returns void language plpgsql as $$
 begin
   perform set_config('role', 'postgres', true);

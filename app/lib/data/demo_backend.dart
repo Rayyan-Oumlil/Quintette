@@ -105,6 +105,7 @@ class DemoBackend extends Backend {
       interests: draft.interests.toList(),
       womenOnly: draft.womenOnly,
       onBreak: _me?.onBreak ?? false,
+      emailReminders: _me?.emailReminders ?? true,
       university: waitlisted ? 'Dalhousie' : 'UQAM',
       city: waitlisted
           ? City(name: 'Halifax', open: false, waiting: 23, needed: 60)
@@ -115,14 +116,25 @@ class DemoBackend extends Backend {
   @override
   Future<void> setBreak(bool on) async {
     await _step();
+    _me = _changed(onBreak: on);
+  }
+
+  @override
+  Future<void> setEmailReminders(bool on) async {
+    await _step();
+    _me = _changed(emailReminders: on);
+  }
+
+  Me _changed({bool? onBreak, bool? emailReminders}) {
     final me = _me!;
-    _me = Me(
+    return Me(
       id: me.id,
       firstName: me.firstName,
       languages: me.languages,
       interests: me.interests,
       womenOnly: me.womenOnly,
-      onBreak: on,
+      onBreak: onBreak ?? me.onBreak,
+      emailReminders: emailReminders ?? me.emailReminders,
       university: me.university,
       city: me.city,
     );

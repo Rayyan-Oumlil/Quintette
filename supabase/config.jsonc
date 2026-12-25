@@ -364,10 +364,10 @@
       // Control how many MFA factors can be enrolled at once per user.
       "max_enrolled_factors": 10,
 
-      // Control MFA via App Authenticator (TOTP)
+      // Admins need a second step to open the admin page.
       "totp": {
-        "enroll_enabled": false,
-        "verify_enabled": false
+        "enroll_enabled": true,
+        "verify_enabled": true
       },
 
       // Configure MFA via Phone Messaging
@@ -481,6 +481,11 @@
     // "secrets": {
     //   "secret_key": "env(SECRET_VALUE)"
     // },
+  },
+
+  "functions": {
+    // Called by the database with its own key, not by a signed-in person.
+    "send-emails": { "verify_jwt": false },
   },
 
   "analytics": {

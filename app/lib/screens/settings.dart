@@ -51,6 +51,10 @@ class SettingsScreen extends StatelessWidget {
                 icon: Icons.language_rounded,
                 value: l.localeName == 'fr' ? 'Français' : 'English',
                 onTap: () => open(context, const LanguageScreen())),
+            LinkRow(l.emailReminders,
+                icon: Icons.mail_outline_rounded,
+                value: me.emailReminders ? l.emailRemindersOn : l.emailRemindersOff,
+                onTap: () => open(context, const RemindersScreen())),
             LinkRow(l.appearance,
                 icon: Icons.dark_mode_outlined,
                 value: state.themeMode == ThemeMode.light ? l.light : l.dark,
@@ -91,6 +95,37 @@ class LanguageScreen extends StatelessWidget {
         RadioCard(
           title: 'English', body: 'Everything in English.',
           chosen: l.localeName == 'en', onTap: () => state.setLocale('en')),
+      ],
+    );
+  }
+}
+
+class RemindersScreen extends StatefulWidget {
+  const RemindersScreen({super.key});
+
+  @override
+  State<RemindersScreen> createState() => _RemindersScreenState();
+}
+
+class _RemindersScreenState extends State<RemindersScreen> with Acting {
+  Future<void> _set(bool on) => act(() async {
+        final state = AppScope.read(context);
+        await state.backend.setEmailReminders(on);
+        await state.refresh();
+      });
+
+  @override
+  Widget build(BuildContext context) {
+    final on = AppScope.of(context).me!.emailReminders;
+    final l = L10n.of(context);
+    return ScreenFrame(
+      back: true,
+      children: [
+        ScreenTitle(l.emailReminders),
+        RadioCard(title: l.emailRemindersOn, body: l.emailRemindersOnBody, chosen: on, onTap: () => _set(true)),
+        RadioCard(title: l.emailRemindersOff, body: l.emailRemindersOffBody, chosen: !on, onTap: () => _set(false)),
+        ?errorLine,
+        SupportText(l.emailRemindersAlways, small: true),
       ],
     );
   }
@@ -408,6 +443,7 @@ class _DataScreenState extends State<DataScreen> with Acting {
         Text(l.dataBody),
         ?errorLine,
         AppButton(l.copyData, kind: ButtonKind.secondary, busy: busy, onPressed: _copy),
+        const PrivacyLink(),
       ],
     );
   }
@@ -440,6 +476,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> with Acting {
         ScreenTitle(l.deleteTitle),
         Text(l.deleteBody),
         SupportText(l.deleteReports),
+        const PrivacyLink(),
         CheckRow(
           label: l.deleteConfirm, value: _understood, onChanged: (on) => setState(() => _understood = on)),
       ],
