@@ -712,6 +712,18 @@ abstract class L10n {
   /// **'Trop d’essais. Attends une minute.'**
   String get slowDown;
 
+  /// No description provided for @emailLimit.
+  ///
+  /// In fr, this message translates to:
+  /// **'On ne peut pas envoyer d’autre courriel pour l’instant. Réessaie plus tard.'**
+  String get emailLimit;
+
+  /// No description provided for @pausedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes groupes sont en pause'**
+  String get pausedTitle;
+
   /// No description provided for @pausedNow.
   ///
   /// In fr, this message translates to:
@@ -1197,6 +1209,18 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Personne cette fois'**
   String get nobodyThisTime;
+
+  /// No description provided for @nobodyCame.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personne n’est venu'**
+  String get nobodyCame;
+
+  /// No description provided for @someoneWhoLeft.
+  ///
+  /// In fr, this message translates to:
+  /// **'quelqu’un qui est parti'**
+  String get someoneWhoLeft;
 
   /// No description provided for @sameGroup.
   ///

@@ -314,8 +314,8 @@ class DemoBackend extends Backend {
   @override
   Future<void> block(String personId) async {
     await _step();
-    final person = _others.firstWhere((o) => o.id == personId);
-    _blocked.add(Person(id: personId, firstName: person.firstName));
+    final person = _others.where((o) => o.id == personId).firstOrNull;
+    _blocked.add(Person(id: personId, firstName: person?.firstName ?? 'Noé'));
     if (_group != null && _group!.status != GroupStatus.completed) _set(seat: SeatStatus.cancelled);
     _chat.add(_visible);
   }

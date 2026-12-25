@@ -73,6 +73,11 @@ class ScreenFrame extends StatelessWidget {
   Widget build(BuildContext context) {
     final hasTop = back || step != null || trailing != null;
     final top = hasTop ? 18.0 : 14.0;
+    // Fixed buttons would cover everything on a small phone with large text or an open keyboard.
+    final height = MediaQuery.sizeOf(context).height - MediaQuery.viewInsetsOf(context).bottom;
+    final scrollActions = height / (MediaQuery.textScalerOf(context).scale(10) / 10) < 340;
+    final buttons =
+        Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 6, children: actions);
     Widget content = LayoutBuilder(
       builder: (context, box) => SingleChildScrollView(
         physics: onRefresh == null ? null : const AlwaysScrollableScrollPhysics(),
@@ -84,7 +89,7 @@ class ScreenFrame extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisAlignment: align,
             spacing: gap,
-            children: children,
+            children: [...children, if (scrollActions && actions.isNotEmpty) buttons],
           ),
         ),
       ),
@@ -115,12 +120,8 @@ class ScreenFrame extends StatelessWidget {
                         ),
                       ),
                     Expanded(child: content),
-                    if (actions.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 6, children: actions),
-                      ),
+                    if (!scrollActions && actions.isNotEmpty)
+                      Padding(padding: const EdgeInsets.fromLTRB(20, 4, 20, 16), child: buttons),
                   ],
                 ),
               ),
@@ -957,19 +958,24 @@ class NameCard extends StatelessWidget {
               ]),
             boxShadow: const [BoxShadow(color: Color(0x611A0A05), offset: Offset(2, 5))],
           ),
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Column(
-              children: [
-                Text(name,
+          // Each line shrinks on its own, so a long university leaves the name readable.
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(name,
                     textScaler: TextScaler.noScaling,
                     style: AppText.heading.copyWith(fontSize: 17, height: 1.15, letterSpacing: -0.4, color: AppColors.ink)),
-                Text(university,
+              ),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(university,
                     textScaler: TextScaler.noScaling,
                     style: AppText.caption.copyWith(
                       height: 1.15, fontWeight: FontWeight.w500, color: mine ? AppColors.ink : AppColors.inkSoft)),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       );

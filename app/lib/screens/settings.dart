@@ -187,7 +187,7 @@ class _PastMeetupsScreenState extends State<PastMeetupsScreen> with Acting {
                       Avatar(name: m.firstName, index: i, size: 40),
                   ],
                 ),
-                Text('${l.dayTitle(g.startsAt)}, ${l.date(g.startsAt.local)}', style: AppText.title),
+                Text(l.dayAndDate(g.startsAt), style: AppText.title),
                 SupportText([for (final m in g.members) if (m.id != state.me!.id) m.firstName].join(', '), small: true),
                 // The chat and this entry both go away 30 days after the meetup.
                 AppButton(l.openChat,
@@ -308,11 +308,21 @@ class _BlockedScreenState extends State<BlockedScreen> with Acting {
             if (people.isEmpty) Text(l.noBlocked),
             for (final (i, p) in people.indexed)
               SurfaceCard(
-                child: Row(
+                // The button goes below a long name or large text.
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   spacing: 14,
+                  runSpacing: 8,
                   children: [
-                    Avatar(name: p.firstName, index: i),
-                    Expanded(child: Text(p.firstName, style: AppText.bodyStrong)),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: 14,
+                      children: [
+                        Avatar(name: p.firstName, index: i),
+                        Flexible(child: Text(p.firstName, style: AppText.bodyStrong)),
+                      ],
+                    ),
                     AppButton(l.unblock, kind: ButtonKind.secondary, onPressed: () async {
                       final backend = AppScope.read(context).backend;
                       if (await act(() => backend.unblock(p.id))) reload();

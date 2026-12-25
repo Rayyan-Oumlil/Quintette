@@ -76,7 +76,8 @@ class _GroupScreenState extends State<GroupScreen> with Acting {
       if (active.length > 1)
         ChoiceChips(
           options: [for (final a in active) a.id],
-          label: (id) => l.dayTitle(active.firstWhere((a) => a.id == id).startsAt),
+          label: (id) => l.dayTitleAmong(
+            active.firstWhere((a) => a.id == id).startsAt, [for (final a in active) a.startsAt]),
           chosen: {g.id},
           onTap: (id) => setState(() => _selected = id),
         ),
@@ -107,7 +108,13 @@ class _GroupScreenState extends State<GroupScreen> with Acting {
       title: title,
       body: body,
       onRefresh: state.refresh,
-      actions: [if (action != null) AppButton(action, onPressed: widget.openWeek)],
+      actions: [
+        if (action != null) AppButton(action, onPressed: widget.openWeek),
+        // Someone may leave a group because of what happened in it.
+        if (last != null && waiting.isEmpty)
+          AppButton(l.reportProblem,
+              kind: ButtonKind.text, onPressed: () => open(context, ReportScreen(group: last))),
+      ],
     );
   }
 

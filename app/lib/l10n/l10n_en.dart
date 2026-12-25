@@ -343,6 +343,13 @@ class L10nEn extends L10n {
   String get slowDown => 'Too many tries. Wait a minute.';
 
   @override
+  String get emailLimit =>
+      'We can’t send another email right now. Try again later.';
+
+  @override
+  String get pausedTitle => 'Your groups are paused';
+
+  @override
   String get pausedNow => 'You’re on a break. Come back whenever you want.';
 
   @override
@@ -624,6 +631,12 @@ class L10nEn extends L10n {
 
   @override
   String get nobodyThisTime => 'Nobody this time';
+
+  @override
+  String get nobodyCame => 'Nobody came';
+
+  @override
+  String get someoneWhoLeft => 'someone who left';
 
   @override
   String get sameGroup => 'Meet up with this group again?';

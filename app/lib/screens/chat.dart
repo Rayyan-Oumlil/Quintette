@@ -40,6 +40,9 @@ class _ChatScreenState extends State<ChatScreen> {
   bool _failed = false;
   final List<_Outgoing> _outgoing = [];
 
+  /// People who were not in the group when their message came in.
+  final Set<String> _asked = {};
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -49,11 +52,14 @@ class _ChatScreenState extends State<ChatScreen> {
   void _listen() {
     _subscription?.cancel();
     _subscription = _state.backend.messages(widget.group.id).listen(
-      (messages) => setState(() {
-        _messages = messages;
-        _failed = false;
-        _outgoing.removeWhere((o) => messages.any((m) => m.id == o.id));
-      }),
+      (messages) {
+        setState(() {
+          _messages = messages;
+          _failed = false;
+          _outgoing.removeWhere((o) => messages.any((m) => m.id == o.id));
+        });
+        _askWhoIsNew(messages);
+      },
       onError: (_) {
         if (!mounted) return;
         setState(() => _failed = true);
@@ -63,6 +69,15 @@ class _ChatScreenState extends State<ChatScreen> {
     );
   }
 
+  /// Someone from standby can write before the app has heard of them.
+  void _askWhoIsNew(List<Message> messages) {
+    final known = {..._asked, for (final m in _groupIn(_state).members) m.id};
+    final unknown = {for (final m in messages) m.from}.difference(known);
+    if (unknown.isEmpty) return;
+    _asked.addAll(unknown);
+    _state.refresh();
+  }
+
   @override
   void dispose() {
     _subscription?.cancel();
@@ -70,6 +85,10 @@ class _ChatScreenState extends State<ChatScreen> {
     _input.dispose();
     super.dispose();
   }
+
+  /// The group as it is now: a seat can change hands while the chat is open.
+  Group _groupIn(AppState state) =>
+      state.groups?.where((g) => g.id == widget.group.id && g.members.isNotEmpty).firstOrNull ?? widget.group;
 
   void _submit() {
     final body = _input.text.trim();
@@ -89,12 +108,18 @@ class _ChatScreenState extends State<ChatScreen> {
     }
   }
 
-  void _showActions(Message message, Member author) {
+  void _showActions(Message message, Member? member) {
     final l = L10n.of(context);
+    final group = _groupIn(_state);
+    // People who have left have no name here, but can still be reported and blocked.
+    final author = member ?? Member(id: message.from, firstName: l.someoneWhoLeft, university: '');
     showModalBottomSheet<void>(
       context: context,
+      // Large text can need more than half of a small phone.
+      isScrollControlled: true,
+      useSafeArea: true,
       builder: (sheet) => SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -104,20 +129,21 @@ class _ChatScreenState extends State<ChatScreen> {
               Row(
                 spacing: 12,
                 children: [
-                  Avatar(
-                    name: author.firstName,
-                    index: [for (final m in widget.group.members) if (m.id != _state.me?.id) m.id].indexOf(author.id),
-                    size: 44),
+                  if (member != null)
+                    Avatar(
+                      name: author.firstName,
+                      index: [for (final m in group.members) if (m.id != _state.me?.id) m.id].indexOf(author.id),
+                      size: 44),
                   Expanded(child: Text(l.messageFrom(author.firstName), style: AppText.title)),
                 ],
               ),
               AppButton(l.reportMessage, kind: ButtonKind.secondary, onPressed: () {
                 Navigator.pop(sheet);
-                open(context, ReportScreen(group: widget.group, person: author, messageId: message.id));
+                open(context, ReportScreen(group: group, person: author, messageId: message.id));
               }),
               AppButton(l.blockName(author.firstName), kind: ButtonKind.danger, onPressed: () {
                 Navigator.pop(sheet);
-                open(context, BlockScreen(group: widget.group, person: author));
+                open(context, BlockScreen(group: group, person: author));
               }),
               AppButton(l.close, kind: ButtonKind.text, onPressed: () => Navigator.pop(sheet)),
             ],
@@ -131,7 +157,7 @@ class _ChatScreenState extends State<ChatScreen> {
   Widget build(BuildContext context) {
     final l = L10n.of(context);
     final c = context.colors;
-    final g = widget.group;
+    final g = _groupIn(AppScope.of(context));
     final messages = _messages;
     final others = [for (final m in g.members) if (m.id != _state.me?.id) m];
     return Scaffold(
@@ -330,14 +356,14 @@ class _OtherBubble extends StatelessWidget {
   final Message message;
   final Member? author;
   final int index;
-  final void Function(Message, Member) onAction;
+  final void Function(Message, Member?) onAction;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final l = L10n.of(context);
     final author = this.author;
-    final act = author == null ? null : () => onAction(message, author);
+    void act() => onAction(message, author);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12, right: 40),
       child: Row(

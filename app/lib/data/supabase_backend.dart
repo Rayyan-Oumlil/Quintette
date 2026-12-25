@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../config.dart';
 import 'backend.dart';
+import 'live_messages.dart';
 import 'models.dart';
 
 /// Turns every failure into a [BackendException].
@@ -20,7 +21,8 @@ Future<T> guardBackend<T>(Future<T> Function() run) async {
       _ when e.message.contains('unknown_domain') => 'unknown_domain',
       'otp_expired' || 'mfa_verification_failed' => 'bad_code',
       'otp_disabled' || 'signup_disabled' || 'user_not_found' => 'no_account',
-      'over_email_send_rate_limit' || 'over_request_rate_limit' => 'slow_down',
+      'over_email_send_rate_limit' => 'email_limit',
+      'over_request_rate_limit' => 'slow_down',
       _ => 'unknown',
     });
   } on BackendException {
@@ -111,12 +113,34 @@ class SupabaseBackend extends Backend {
   Future<void> reconfirm(String groupId) => _call('reconfirm', {'p_meetup': groupId});
 
   @override
-  Stream<List<Message>> messages(String groupId) => _client
-      .from('messages')
-      .stream(primaryKey: ['id'])
-      .eq('meetup_id', groupId)
-      .order('created_at', ascending: true)
-      .map((rows) => [for (final row in rows) Message.fromJson(row)]);
+  Stream<List<Message>> messages(String groupId) => liveMessages(
+        load: () => guardBackend(() async => [
+              for (final row in await _client.from('messages').select().eq('meetup_id', groupId)) Message.fromJson(row),
+            ]),
+        listen: ({required onReady, required onMessage, required onDeleted, required onError}) {
+          final channel = _client
+              .channel('messages:$groupId:${newId()}')
+              .onPostgresChanges(
+                event: PostgresChangeEvent.all,
+                schema: 'public',
+                table: 'messages',
+                filter: PostgresChangeFilter(
+                  type: PostgresChangeFilterType.eq, column: 'meetup_id', value: groupId),
+                callback: (change) => change.eventType == PostgresChangeEvent.delete
+                    ? onDeleted(change.oldRecord['id'] as String)
+                    : onMessage(Message.fromJson(change.newRecord)),
+              )
+              // "Subscribed" below comes too early: the server is still setting up
+              // the changes then, and says here when they really start.
+              .onSystemEvents((event) {
+                if (event case {'extension': 'postgres_changes', 'status': 'ok'}) onReady();
+              })
+              .subscribe((status, error) {
+                if (status != RealtimeSubscribeStatus.subscribed) onError(BackendException('offline'));
+              });
+          return () => _client.removeChannel(channel);
+        },
+      );
 
   @override
   Future<void> sendMessage({required String id, required String groupId, required String body}) =>

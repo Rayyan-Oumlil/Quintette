@@ -72,7 +72,8 @@ class _FeedbackFlowState extends State<FeedbackFlow> with Acting {
             key: const ValueKey(0),
             back: true,
             step: (1, 3, l.countOf(1, 3)),
-            actions: [AppButton(l.continueLabel, onPressed: next)],
+            // An empty answer marks everyone absent, so it has to be meant.
+            actions: [AppButton(_draft.came.isEmpty ? l.nobodyCame : l.continueLabel, onPressed: next)],
             children: [
               ScreenTitle(l.whoCame(l.day(g.startsAt))),
               _people(others, _draft.came, all: others),
@@ -162,7 +163,10 @@ class _PersonCard extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(member.firstName, style: AppText.title.copyWith(color: chosen ? AppColors.ink : c.text)),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(member.firstName,
+                      style: AppText.title.copyWith(color: chosen ? AppColors.ink : c.text))),
                 Text(member.university,
                     style: AppText.support.copyWith(color: chosen ? AppColors.inkSoft : c.textSecondary)),
               ],

@@ -112,7 +112,11 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> signOut() async {
-    await backend.signOut();
+    try {
+      await backend.signOut();
+    } on BackendException {
+      // This phone forgets the session even when the server cannot be told.
+    }
     _reset();
   }
 

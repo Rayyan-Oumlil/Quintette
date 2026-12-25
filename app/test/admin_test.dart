@@ -52,6 +52,9 @@ void main() {
     await _tap(tester, 'Continuer');
     expect(find.text('DEMODEMODEMODEMO'), findsOneWidget);
     expect(find.text('Groupes à approuver'), findsNothing);
+    await tester.enterText(find.byType(TextField), '000000');
+    await _tap(tester, 'Entrer');
+    expect(find.textContaining('celui que ton app affiche'), findsOneWidget);
     await tester.enterText(find.byType(TextField), '123456');
     await _tap(tester, 'Entrer');
     expect(find.text('Groupes à approuver'), findsOneWidget);

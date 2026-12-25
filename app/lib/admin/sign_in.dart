@@ -151,7 +151,10 @@ class _CodeAppStepState extends State<CodeAppStep> with Acting {
           keyboard: TextInputType.number,
           autofill: AutofillHints.oneTimeCode,
           maxLength: 6,
-          error: error,
+          // The shared words talk about an email.
+          error: errorCode == 'bad_code'
+              ? 'Ce code n’est pas bon ou a changé. Entre celui que ton app affiche maintenant.'
+              : error,
           onSubmitted: (_) => _verify(),
         ),
         AppButton('Entrer', busy: busy, onPressed: _verify),

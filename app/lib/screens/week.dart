@@ -65,7 +65,7 @@ class _WeekScreenState extends State<WeekScreen> with Acting {
     if (me.onBreak) {
       return StateScreen(
         scene: Scene.alone,
-        title: l.takeBreak,
+        title: l.pausedTitle,
         body: l.pausedNow,
         actions: [
           ?errorLine,
@@ -119,10 +119,11 @@ class _WeekScreenState extends State<WeekScreen> with Acting {
       ],
       children: [
         ScreenTitle(l.weekTitle, size: 38),
-        if (paused != null) Notice(title: l.takeBreak, body: l.pausedUntil(l.date(paused.toLocal()))),
+        if (paused != null) Notice(title: l.pausedTitle, body: l.pausedUntil(l.date(paused.toLocal()))),
         for (final (i, slot) in week.indexed)
           SlotCard(
             slot: slot,
+            title: l.dayTitleAmong(slot.startsAt, [for (final s in week) s.startsAt]),
             things: _tables[i % _tables.length],
             chosen: slots.contains(slot.id),
             onTap: slot.status == ChoiceStatus.matched || slot.status == ChoiceStatus.standby
@@ -177,9 +178,17 @@ const _tables = [
 /// A time to meet, as a view of its table: evening light after 5 pm, daylight
 /// before. A closed one is lower and has no picture.
 class SlotCard extends StatelessWidget {
-  const SlotCard({super.key, required this.slot, required this.things, required this.chosen, required this.onTap});
+  const SlotCard({
+    super.key,
+    required this.slot,
+    required this.title,
+    required this.things,
+    required this.chosen,
+    required this.onTap,
+  });
 
   final Slot slot;
+  final String title;
   final List<Placed> things;
   final bool chosen;
   final VoidCallback? onTap;
@@ -207,8 +216,11 @@ class SlotCard extends StatelessWidget {
     final words = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(l.dayTitle(slot.startsAt),
-            style: AppText.display.copyWith(fontSize: closed ? 28 : 34, height: 1, color: ink)),
+        // Large text shrinks rather than cut the day in two.
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(title,
+              style: AppText.display.copyWith(fontSize: closed ? 28 : 34, height: 1, color: ink))),
         const SizedBox(height: 7),
         Text(l.timeRange(l.time(slot.startsAt), l.time(slot.endsAt)),
             style: AppText.supportStrong.copyWith(fontSize: 16, color: ink)),
@@ -241,7 +253,7 @@ class SlotCard extends StatelessWidget {
                       child: DecoratedBox(
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
-                            stops: const [0.42, 0.72], colors: [fill, fill.withValues(alpha: 0)])),
+                            stops: const [0.5, 0.8], colors: [fill, fill.withValues(alpha: 0)])),
                       ),
                     ),
                   ],
@@ -253,6 +265,7 @@ class SlotCard extends StatelessWidget {
                         : Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            spacing: 10,
                             children: [mark, FractionallySizedBox(widthFactor: 0.68, child: words)],
                           ),
                   ),

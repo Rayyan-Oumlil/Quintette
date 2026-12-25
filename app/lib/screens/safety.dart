@@ -90,7 +90,11 @@ class _ReportScreenState extends State<ReportScreen> with Acting {
     final l = L10n.of(context);
     if (_sent) {
       final blocked = _block && _person != null;
-      final canLeave = !blocked && state.backend.now().isBefore(widget.group.startsAt.instant);
+      const seated = {SeatStatus.invited, SeatStatus.standby, SeatStatus.confirmed};
+      final canLeave = !blocked &&
+          seated.contains(widget.group.mySeat) &&
+          widget.group.status != GroupStatus.cancelled &&
+          state.backend.now().isBefore(widget.group.startsAt.instant);
       return ScreenFrame(
         actions: [
           ?errorLine,
@@ -141,7 +145,8 @@ class _ReportScreenState extends State<ReportScreen> with Acting {
         actions: [?errorLine, AppButton(l.sendReport, busy: busy, onPressed: _send)],
         children: [
           SupportText(l.reason(reason)),
-          if (widget.person == null) ...[
+          // Someone who has left the group is no longer shown its people.
+          if (widget.person == null && others.isNotEmpty) ...[
             Text(l.aboutWho, style: AppText.bodyStrong),
             ChoiceChips(
               options: [for (final m in others) m.id, ''],

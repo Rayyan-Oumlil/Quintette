@@ -154,6 +154,8 @@ select vault.create_secret('<the same random text>', 'send_emails_key');
 ## Before real people use it
 
 - [ ] Create the Supabase project in Canada (Central), and connect an email service for the codes.
+- [ ] Apply every file of `supabase/migrations` to that project, `20261225120000_test_fixes.sql` included, before
+  putting the matching version of the app online.
 - [ ] Check every university address in `20261225080100_reference_data.sql` by hand. They were written from memory.
 - [ ] Have a lawyer review the consent texts, then write the privacy policy and the group rules.
 - [ ] Replace the invented places in `supabase/seed.sql` with real public ones, in the database only.

@@ -15,7 +15,20 @@ extension Words on L10n {
     return d[0].toUpperCase() + d.substring(1);
   }
 
-  String date(DateTime d) => DateFormat.MMMMd(localeName).format(d);
+  /// « Jeudi », or « Jeudi 7 » when [among] holds another Thursday.
+  String dayTitleAmong(CityTime t, Iterable<CityTime> among) =>
+      among.where((other) => other.local.weekday == t.local.weekday).length > 1
+          ? '${dayTitle(t)} ${t.local.day}'
+          : dayTitle(t);
+
+  /// « 1er février », "February 1".
+  String date(DateTime d) {
+    final words = DateFormat.MMMMd(localeName).format(d);
+    return _french && d.day == 1 ? words.replaceFirst('1', '1er') : words;
+  }
+
+  /// « Jeudi 21 janvier », "Thursday, January 21".
+  String dayAndDate(CityTime t) => '${dayTitle(t)}${_french ? '' : ','} ${date(t.local)}';
 
   /// « 17 h 30 », "5:30 pm". The spaces never break a line.
   String time(CityTime t) {
@@ -83,6 +96,7 @@ extension Words on L10n {
         'bad_email' => emailInvalid,
         'bad_first_name' => firstNameInvalid,
         'slow_down' => slowDown,
+        'email_limit' => emailLimit,
         'paused' => pausedNow,
         'too_late' || 'slot_closed' || 'group_closed' || 'chat_closed' || 'no_feedback' => tooLate,
         _ => somethingWrong,

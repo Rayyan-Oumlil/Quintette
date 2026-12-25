@@ -119,8 +119,8 @@ class _ReportDialogState extends State<ReportDialog> with Acting {
           switch ((r.about, r.otherReports)) {
             (null, _) => 'Personne en particulier, ou un compte supprimé',
             (final name?, 0) => name,
-            (final name?, 1) => '$name, visé dans 1 autre signalement',
-            (final name?, final n) => '$name, visé dans $n autres signalements',
+            (final name?, 1) => '$name (1 autre signalement)',
+            (final name?, final n) => '$name ($n autres signalements)',
           },
         ),
         part('Ce qui s’est passé', r.details.isEmpty ? 'Rien d’écrit' : r.details),
