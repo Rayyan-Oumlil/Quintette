@@ -870,6 +870,10 @@ class L10nEn extends L10n {
       'We erase your profile, choices and messages. Your group sees that your seat is open.';
 
   @override
+  String get deleteSuspended =>
+      'Your account is suspended. A scrambled copy of your email is kept for 24 months, so that the suspension still counts if you join again.';
+
+  @override
   String get deleteReports =>
       'A report that is still open, or that is about you, is kept until 24 months after it is closed, with no link to your account.';
 

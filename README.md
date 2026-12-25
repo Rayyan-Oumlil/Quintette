@@ -137,6 +137,7 @@ select vault.create_secret('<the same random text>', 'send_emails_key');
 | Chosen times | 60 days after the meetup |
 | Answers after a meetup | 12 months |
 | Reports | 24 months after closing |
+| Scrambled address of a suspended person who deleted their account | 24 months, or when they join again |
 | Unused accounts | 12 months, after a warning by email at least 30 days before |
 | Unfinished sign-ups | 7 days |
 | Requests for help to sign up | 90 days, or when the team closes them |
@@ -154,7 +155,7 @@ select vault.create_secret('<the same random text>', 'send_emails_key');
 ## Before real people use it
 
 - [ ] Create the Supabase project in Canada (Central), and connect an email service for the codes.
-- [ ] Apply every file of `supabase/migrations` to that project, `20261225120000_test_fixes.sql` included, before
+- [ ] Apply every file of `supabase/migrations` to that project, the newest included, before
   putting the matching version of the app online.
 - [ ] Check every university address in `20261225080100_reference_data.sql` by hand. They were written from memory.
 - [ ] Have a lawyer review the consent texts, then write the privacy policy and the group rules.

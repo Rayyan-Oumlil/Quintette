@@ -398,6 +398,16 @@ void main() {
     expect(state.stage, Stage.signedOut);
   });
 
+  testWidgets('a suspended person is told what stays after deleting', (tester) async {
+    for (final suspended in [true, false]) {
+      final backend = FakeBackend()..person = me(suspended: suspended);
+      final l = await launch(tester, backend, tab: 2, size: const Size(320, 568), scale: 2);
+      await tap(tester, l.deleteAccount);
+      expect(find.text(l.deleteSuspended), suspended ? findsOneWidget : findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
   testWidgets('a lost connection keeps what is on the screen', (tester) async {
     final backend = FakeBackend()..list = [group(7, GroupStatus.confirmed, SeatStatus.confirmed)];
     final l = await launch(tester, backend);

@@ -1654,6 +1654,12 @@ abstract class L10n {
   /// **'On efface ton profil, tes choix et tes messages. Ton groupe voit que ta place est libre.'**
   String get deleteBody;
 
+  /// No description provided for @deleteSuspended.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton compte est suspendu. Une copie brouillée de ton courriel est gardée 24 mois, pour que la suspension compte encore si tu reviens.'**
+  String get deleteSuspended;
+
   /// No description provided for @deleteReports.
   ///
   /// In fr, this message translates to:

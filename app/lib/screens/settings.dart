@@ -486,6 +486,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> with Acting {
         ScreenTitle(l.deleteTitle),
         Text(l.deleteBody),
         SupportText(l.deleteReports),
+        if (AppScope.of(context).me?.suspended ?? false) SupportText(l.deleteSuspended),
         const PrivacyLink(),
         CheckRow(
           label: l.deleteConfirm, value: _understood, onChanged: (on) => setState(() => _understood = on)),

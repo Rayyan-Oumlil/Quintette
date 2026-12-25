@@ -874,6 +874,10 @@ class L10nFr extends L10n {
       'On efface ton profil, tes choix et tes messages. Ton groupe voit que ta place est libre.';
 
   @override
+  String get deleteSuspended =>
+      'Ton compte est suspendu. Une copie brouillée de ton courriel est gardée 24 mois, pour que la suspension compte encore si tu reviens.';
+
+  @override
   String get deleteReports =>
       'Un signalement encore ouvert, ou qui parle de toi, est gardé jusqu’à 24 mois après sa fermeture, sans lien avec ton compte.';
 
