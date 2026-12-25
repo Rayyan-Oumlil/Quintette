@@ -1,0 +1,75 @@
+-- Loaded by each test inside its transaction. Invented people only.
+create extension if not exists pgtap with schema extensions;
+set local search_path = public, extensions;
+set local client_min_messages = warning;
+truncate public.meetups, public.availabilities, public.slots, public.profiles, public.places cascade;
+delete from auth.users;
+
+create function pg_temp.uid(n int) returns uuid language sql immutable as
+$$ select ('10000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid $$;
+
+create function pg_temp.person(n int, langs text[] default '{fr,en}', uni text default 'udem',
+  interests text[] default '{}', women boolean default false) returns uuid language plpgsql as $$
+begin
+  insert into auth.users (id, aud, role, email, email_confirmed_at)
+  values (pg_temp.uid(n), 'authenticated', 'authenticated', 'test' || n || '@umontreal.ca', now());
+  insert into public.profiles (id, first_name, university_id, languages, interests)
+  values (pg_temp.uid(n), 'Test' || chr(64 + n), uni, langs, interests);
+  insert into public.private_preferences values (pg_temp.uid(n), women, case when women then now() end);
+  return pg_temp.uid(n);
+end $$;
+
+-- Acts as a person for the statements that follow, through the same rules as the app.
+create function pg_temp.act_as(n int) returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims',
+    json_build_object('sub', pg_temp.uid(n), 'role', 'authenticated', 'aal', 'aal1')::text, true);
+  perform set_config('role', 'authenticated', true);
+end $$;
+create function pg_temp.act_as_owner() returns void language plpgsql as $$
+begin
+  perform set_config('role', 'postgres', true);
+  perform set_config('request.jwt.claims', '', true);
+end $$;
+
+-- A slot starting p_in from now, with the other times placed as in a real week.
+create function pg_temp.slot(p_in interval default '5 days') returns uuid language sql as $$
+  insert into public.slots (city_id, starts_at, ends_at, opens_at, closes_at, invite_at, reconfirm_from, reconfirm_by)
+  select 'montreal', t, t + '2 hours', t - '8 days'::interval, t - '4 days'::interval,
+    t - '3 days 6 hours'::interval, t - '42 hours'::interval, t - '22 hours'::interval
+  from (select now() + p_in as t) x returning id;
+$$;
+-- Moves a slot in time, as if the clock had advanced.
+create function pg_temp.advance(p_slot uuid, p_by interval) returns void language sql as $$
+  update public.slots set starts_at = starts_at - p_by, ends_at = ends_at - p_by, opens_at = opens_at - p_by,
+    closes_at = closes_at - p_by, invite_at = invite_at - p_by,
+    reconfirm_from = reconfirm_from - p_by, reconfirm_by = reconfirm_by - p_by where id = p_slot;
+  update public.meetup_members set respond_by = respond_by - p_by
+  where meetup_id in (select id from public.meetups where slot_id = p_slot);
+$$;
+create function pg_temp.pick(p_slot uuid, variadic people int[]) returns void language sql as $$
+  insert into public.availabilities (profile_id, slot_id, activities, created_at)
+  select pg_temp.uid(n), p_slot, '{coffee}', now() + n * interval '1 second' from unnest(people) n;
+$$;
+create function pg_temp.approve_all() returns void language sql as $$
+  select private.approve_group(id, (select id from public.places limit 1)) from public.meetups where status = 'proposed';
+$$;
+create function pg_temp.status_of(n int, p_slot uuid) returns text language sql as $$
+  select mm.status from public.meetup_members mm join public.meetups m on m.id = mm.meetup_id
+  where mm.profile_id = pg_temp.uid(n) and m.slot_id = p_slot;
+$$;
+
+insert into public.places (city_id, name, address, area_fr, area_en, activities, checked_at)
+values ('montreal', 'Café Test', '1 rue Test', 'Un café', 'A café', '{coffee}', now());
+-- New functions are closed to the app by default, helpers included.
+grant usage on schema extensions to authenticated;
+do $$
+declare f regprocedure;
+begin
+  for f in select d.objid from pg_depend d join pg_extension e on e.oid = d.refobjid
+           where e.extname = 'pgtap' and d.deptype = 'e' and d.classid = 'pg_proc'::regclass loop
+    execute format('grant execute on function %s to authenticated', f);
+  end loop;
+  execute format('grant execute on all functions in schema %I to authenticated',
+    (select nspname from pg_namespace where oid = pg_my_temp_schema()));
+end $$;

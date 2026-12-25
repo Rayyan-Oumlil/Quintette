@@ -1,0 +1,494 @@
+{
+  "@@locale": "fr",
+  "switchLanguage": "English",
+  "switchLanguageLabel": "Switch to English",
+  "welcomeTitle": "Une place t’attend.",
+  "welcomeBody": "Un petit groupe, une heure, un lieu. Tu n’as qu’à venir.",
+  "start": "Commencer",
+  "haveAccount": "J’ai déjà un compte",
+  "back": "Retour",
+  "stepOf": "Étape {n} de {total}",
+  "@stepOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "emailTitle": "Ton courriel universitaire",
+  "emailBody": "Il montre que tu étudies ici. Ton groupe ne le voit jamais.",
+  "emailLabel": "Courriel universitaire",
+  "emailHelp": "On t’envoie un code à six chiffres.",
+  "emailHint": "prenom.nom@universite.ca",
+  "emailInvalid": "Vérifie ton courriel. Il manque peut-être le @.",
+  "emailUnknown": "On ne connaît pas encore cette adresse.",
+  "emailNoAccount": "Aucun compte avec ce courriel. Tu peux commencer par « Commencer ».",
+  "canCheckTitle": "On peut vérifier",
+  "canCheckBody": "Dis-nous ton université. Une personne regarde et t’écrit.",
+  "askCheck": "Demander une vérification",
+  "noEmailYet": "Je n’ai pas encore ce courriel",
+  "helpNoEmailTitle": "On te garde une place",
+  "helpNoEmailBody": "Laisse un autre courriel. On t’écrit pour finir l’inscription quand tu auras celui de ton université.",
+  "yourEmail": "Ton courriel",
+  "yourUniversity": "Ton université",
+  "otherEmailHint": "toi@exemple.ca",
+  "universityHint": "Université",
+  "saveSpot": "Garder ma place",
+  "helpSentTitle": "C’est noté",
+  "helpSentBody": "On t’écrit à cette adresse.",
+  "done": "Terminé",
+  "continueLabel": "Continuer",
+  "consentTitle": "Avant de commencer",
+  "consentAge": "J’ai 18 ans ou plus.",
+  "consentStudent": "J’étudie à l’université en ce moment.",
+  "consentTerms": "J’accepte les conditions et les règles des groupes.",
+  "consentMatching": "J’accepte que mon courriel universitaire, mon prénom, mes langues, mes intérêts et mes disponibilités servent à former des groupes et à organiser les sorties. Mon groupe voit mon prénom, mon université et mes langues.",
+  "consentDelete": "Tu peux supprimer ton compte et tes données quand tu veux.",
+  "sendCode": "Envoyer le code",
+  "codeTitle": "Entre ton code",
+  "codeBody": "On l’a envoyé à {email}.",
+  "@codeBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "codeLabel": "Code à six chiffres",
+  "codeWrong": "Ce code n’est pas bon ou a expiré. Vérifie ton dernier courriel.",
+  "verify": "Vérifier",
+  "resendCode": "Renvoyer le code",
+  "codeResent": "Nouveau code envoyé.",
+  "profileStep": "Profil, {n} de 3",
+  "@profileStep": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nameTitle": "Comment on t’appelle?",
+  "firstName": "Prénom",
+  "firstNameHint": "Ton prénom",
+  "firstNameHelp": "Ton groupe voit ton prénom et ton université.",
+  "firstNameInvalid": "Écris seulement ton prénom, en lettres.",
+  "languagesTitle": "Tu parles avec aisance",
+  "languagesHelp": "Tout le monde dans ton groupe partage au moins une langue.",
+  "langFr": "Français",
+  "langEn": "Anglais",
+  "langEs": "Espagnol",
+  "langAr": "Arabe",
+  "langZh": "Mandarin",
+  "interestsTitle": "Qu’est-ce qui te plaît?",
+  "interestsBody": "Choisis ce que tu veux, même tout.",
+  "coffee": "Café",
+  "studyFood": "Étude et repas",
+  "boardGames": "Jeux de société",
+  "sports": "Sports",
+  "exploreCity": "Explorer la ville",
+  "walk": "Marche",
+  "groupKindTitle": "Quel type de groupe?",
+  "anyGroup": "N’importe quel groupe",
+  "anyGroupBody": "Le plus de choix possible.",
+  "womenOnly": "Groupe de femmes seulement",
+  "womenOnlyBody": "Seulement avec des femmes qui ont fait ce choix.",
+  "womenOnlyNote": "Ce choix n’apparaît jamais dans l’application.",
+  "womenOnlyConsent": "J’accepte que ce choix serve uniquement à former mes groupes. Les personnes d’un groupe de femmes seulement savent que toutes ont fait ce choix.",
+  "finish": "Terminer",
+  "save": "Enregistrer",
+  "saved": "Enregistré",
+  "tabWeek": "Semaine",
+  "tabGroup": "Groupe",
+  "tabProfile": "Moi",
+  "weekTitle": "Quand es-tu libre?",
+  "timeRange": "{start} à {end}",
+  "@timeRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "closesAt": "Ferme {day} à {time}",
+  "@closesAt": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "slotClosed": "Fermé. Les groupes se forment.",
+  "slotMatched": "Tu as un groupe",
+  "slotStandby": "Tu es en réserve",
+  "slotUnmatched": "Pas de groupe cette fois",
+  "chosen": "Choisi",
+  "activityTitle": "Envie de quoi?",
+  "pickTime": "Choisis un moment",
+  "notedTitle": "Ta place est gardée",
+  "twoDays": "{a} et {b}",
+  "@twoDays": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "notedBody": "Pour {day}. On forme les groupes dimanche soir. Tu reçois ton invitation lundi à midi.",
+  "@notedBody": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "changeChoice": "Changer mon choix",
+  "weekEmptyTitle": "Pas encore de moments",
+  "weekEmptyBody": "Les prochains ouvrent jeudi.",
+  "weekErrorTitle": "On n’arrive pas à charger la semaine",
+  "weekErrorBody": "Tes choix sont gardés.",
+  "retry": "Réessayer",
+  "loading": "Chargement",
+  "offline": "Pas de connexion. Ce que tu as écrit est gardé.",
+  "somethingWrong": "Ça n’a pas marché. Réessaie dans un instant.",
+  "tooLate": "Le délai est passé.",
+  "slowDown": "Trop d’essais. Attends une minute.",
+  "pausedNow": "Tu es en pause. Reviens quand tu veux.",
+  "comeBack": "Revenir",
+  "pausedUntil": "Deux absences sans prévenir ont mis tes groupes en pause jusqu’au {date}. Tu peux le contester dans Mes sorties passées.",
+  "@pausedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "cityTitle": "{city} ouvre bientôt",
+  "@cityTitle": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "cityBody": "Il n’y a pas encore de groupes ici. Ils commencent quand {needed} personnes vérifiées attendent.",
+  "@cityBody": {
+    "placeholders": {
+      "needed": {
+        "type": "int"
+      }
+    }
+  },
+  "cityCount": "places prises sur {needed}",
+  "@cityCount": {
+    "placeholders": {
+      "needed": {
+        "type": "int"
+      }
+    }
+  },
+  "cityNextTitle": "Et après?",
+  "cityNextBody": "On choisit des lieux publics avec quelqu’un de la ville, puis on t’écrit.",
+  "tableTitle": "La table de {day}",
+  "@tableTitle": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "freeSeat": "Place libre",
+  "you": "Toi",
+  "inFrench": "En français",
+  "inEnglish": "En anglais",
+  "inSpanish": "En espagnol",
+  "inArabic": "En arabe",
+  "inMandarin": "En mandarin",
+  "answerBy": "Réponds avant {day} {time}",
+  "@answerBy": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "noon": "midi",
+  "coming": "Je viens",
+  "notComing": "Je ne peux pas venir",
+  "notComingAnymore": "Je ne peux plus venir",
+  "seeYou": "À {day}, {name}",
+  "@seeYou": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "openChat": "Ouvrir la discussion",
+  "chatOpensAtFour": "La discussion ouvre quand quatre personnes ont dit oui.",
+  "tomorrowTitle": "C’est demain",
+  "iceTitle": "Pour briser la glace",
+  "reconfirmBody": "Tu viens toujours? Réponds avant {time}, sinon ta place va à quelqu’un d’autre.",
+  "@reconfirmBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "stillComing": "Je viens toujours",
+  "nowTitle": "C’est maintenant",
+  "directions": "Voir le trajet",
+  "runningLate": "Je suis en retard",
+  "runningLateMessage": "Je suis en retard, j’arrive bientôt.",
+  "safety": "Sécurité",
+  "openCards": "Ouvrir les cartes de discussion",
+  "standbyTitle": "Tu es en réserve",
+  "standbyBody": "Le groupe de {day} est complet pour l’instant. Si une place se libère, elle est pour toi.",
+  "@standbyBody": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveStandby": "Me retirer de la réserve",
+  "cancelledTitle": "Le groupe de {day} est annulé",
+  "@cancelledTitle": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelledBody": "Il restait moins de quatre personnes. Tu passes en premier la semaine prochaine.",
+  "expiredTitle": "Ta place est partie",
+  "expiredBody": "On n’a pas eu ta réponse à temps. Tu peux choisir un autre moment.",
+  "declinedTitle": "Merci de nous le dire",
+  "declinedBody": "On offre ta place à quelqu’un d’autre. Tu peux choisir un autre moment.",
+  "seeWeek": "Voir la semaine",
+  "noGroupTitle": "Pas de groupe cette semaine",
+  "noGroupBody": "Tu passes en premier la semaine prochaine.",
+  "notYetTitle": "Pas encore de groupe",
+  "notYetBody": "Choisis un moment, et on te trouve une table.",
+  "pickMyTimes": "Choisir mes moments",
+  "groupErrorTitle": "On n’arrive pas à charger ton groupe",
+  "againTitle": "Vous voulez vous revoir",
+  "againMutual": "Toi et {names} vouliez vous retrouver. Vous êtes à la même table.",
+  "@againMutual": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "notThisTime": "Pas cette fois",
+  "howWasIt": "C’était comment?",
+  "howWasItBody": "Trois questions rapides. Tes réponses restent privées.",
+  "answerNow": "Répondre",
+  "feedbackDoneBody": "On te dit bientôt si le groupe se revoit.",
+  "messageHint": "Écris au groupe",
+  "messageLabel": "Ton message",
+  "send": "Envoyer",
+  "sending": "Envoi…",
+  "notSentRetry": "Pas envoyé. Toucher pour réessayer",
+  "messageHidden": "Message masqué pendant qu’une personne le vérifie.",
+  "chatEmpty": "Dis bonjour. Tout le monde attend le premier message.",
+  "messageFrom": "Message de {name}",
+  "@messageFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportMessage": "Signaler ce message",
+  "blockName": "Bloquer {name}",
+  "@blockName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "close": "Fermer",
+  "cardOf": "{n} sur {total}",
+  "@cardOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "cardHelp": "À tour de rôle. On peut passer son tour.",
+  "nextCard": "Carte suivante",
+  "card1": "Qu’est-ce qui t’a le plus surpris ici?",
+  "card2": "Quel endroit d’ici est-ce que tout le monde devrait connaître?",
+  "card3": "Quel plat te manque le plus?",
+  "card4": "Qu’est-ce que tu veux essayer cette année?",
+  "card5": "À quoi jouais-tu dans ton enfance?",
+  "countOf": "{n} de {total}",
+  "@countOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "whoCame": "Qui est venu {day}?",
+  "@whoCame": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "whoAgain": "Qui aimerais-tu revoir?",
+  "whoAgainBody": "Il n’y a que toi qui vois ta réponse. Vous l’apprenez si c’est réciproque.",
+  "nobodyThisTime": "Personne cette fois",
+  "sameGroup": "Refaire une sortie avec ce groupe?",
+  "yesSameTime": "Oui, au même moment",
+  "nextSame": "{day} prochain, {time}.",
+  "@nextSame": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "nobodyKnows": "Personne ne saura ta réponse.",
+  "noteLabel": "Un mot pour nous (facultatif)",
+  "feedbackSent": "Merci, c’est envoyé",
+  "reportProblem": "Signaler un problème",
+  "danger": "En danger immédiat, appelle le 911.",
+  "whatHappened": "Que s’est-il passé?",
+  "aboutWho": "C’est à propos de qui?",
+  "aboutNobody": "Personne en particulier",
+  "harassment": "Harcèlement",
+  "datingPressure": "Pression amoureuse ou sexuelle",
+  "hate": "Propos haineux",
+  "threat": "Menace",
+  "unsafe": "Comportement dangereux",
+  "fakeAccount": "Faux compte",
+  "under18": "Moins de 18 ans",
+  "other": "Autre",
+  "addDetailsTitle": "Tu veux ajouter quelque chose?",
+  "details": "Détails (facultatif)",
+  "alsoBlock": "Bloquer aussi {name}. Vous ne serez plus jamais dans le même groupe, et tu quittes votre prochaine sortie.",
+  "@alsoBlock": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportPrivacy": "Une personne va lire ton signalement. La personne signalée ne sait pas que c’est toi.",
+  "sendReport": "Envoyer le signalement",
+  "reportSentTitle": "Merci. Une personne va lire ton signalement.",
+  "nextSteps": "La suite",
+  "reportSentBody": "On te répond ici, dans Moi, Mes signalements.",
+  "reportSentBlocked": "Vous ne serez plus dans le même groupe.",
+  "leaveGroupHint": "Tu peux quitter le groupe maintenant, sans explication.",
+  "leaveGroup": "Quitter ce groupe",
+  "blockTitle": "Bloquer {name}?",
+  "@blockTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blockBody": "Vous ne serez plus jamais dans le même groupe, et tu quittes votre prochaine sortie. {name} ne reçoit aucun avis.",
+  "@blockBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "block": "Bloquer",
+  "alsoReport": "Signaler aussi",
+  "cancel": "Annuler",
+  "myReports": "Mes signalements",
+  "reportReceived": "Reçu",
+  "reportReading": "En cours de lecture",
+  "reportClosed": "Fermé",
+  "reportWaiting": "Une personne va le lire et te répondre ici.",
+  "addInfo": "Ajouter une information",
+  "noReports": "Tu n’as rien signalé.",
+  "settingsProfile": "Prénom, langues, intérêts",
+  "appLanguage": "Langue",
+  "appearance": "Apparence",
+  "dark": "Sombre",
+  "darkBody": "Pour le soir. C’est le choix de départ.",
+  "light": "Clair",
+  "lightBody": "Pour le jour ou en plein soleil.",
+  "pastMeetups": "Mes sorties passées",
+  "noPast": "Pas encore de sortie.",
+  "markedAbsent": "Une absence est notée à ton nom.",
+  "contest": "C’est une erreur",
+  "contested": "Correction enregistrée.",
+  "takeBreak": "Prendre une pause",
+  "breakTitle": "Faire une pause?",
+  "breakBody": "On arrête de te proposer des groupes. Tu reviens quand tu veux, rien n’est perdu.",
+  "blockedPeople": "Personnes bloquées",
+  "blockedBody": "Vous n’êtes jamais dans le même groupe. Personne n’est averti.",
+  "noBlocked": "Tu n’as bloqué personne.",
+  "unblock": "Débloquer",
+  "privacy": "Confidentialité et données",
+  "dataTitle": "Tes données",
+  "dataBody": "On garde ton prénom, ton courriel, tes choix et tes messages. Pas de photo, pas d’âge exact, pas de position.",
+  "copyData": "Copier mes données",
+  "dataCopied": "Tes données sont copiées. Colle-les où tu veux.",
+  "signOut": "Me déconnecter",
+  "deleteAccount": "Supprimer mon compte",
+  "deleteTitle": "Supprimer ton compte?",
+  "deleteBody": "On efface ton profil, tes choix et tes messages. Ton groupe voit que ta place est libre.",
+  "deleteReports": "Un signalement en cours est gardé le temps de le traiter.",
+  "deleteConfirm": "Je comprends que c’est définitif.",
+  "keepAccount": "Garder mon compte",
+  "demoNotice": "Démo, personnes inventées.",
+  "demoCode": "Code : 123456",
+  "demoNext": "Avancer le temps",
+  "todayTitle": "C’est aujourd’hui",
+  "games": "Jeux",
+  "food": "Repas",
+  "firstQuestion": "Première question pour la table",
+  "youAndOthers": "Toi et {n} autres",
+  "@youAndOthers": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "today": "Aujourd’hui",
+  "addressLater": "L’adresse arrive quand tu confirmes.",
+  "chat": "Messages"
+}
