@@ -25,6 +25,24 @@ jobs:
       - run: flutter analyze
       - run: flutter test
 
+  sites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        site: [app, team]
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.4
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: dart run tool/build_site.dart ${{ matrix.site }} live
+
   database:
     runs-on: ubuntu-latest
     timeout-minutes: 15

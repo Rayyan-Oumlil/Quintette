@@ -26,6 +26,7 @@
   "emailInvalid": "Vérifie ton courriel. Il manque peut-être le @.",
   "emailUnknown": "On ne connaît pas encore cette adresse.",
   "emailNoAccount": "Aucun compte avec ce courriel. Tu peux commencer par « Commencer ».",
+  "emailSignupsClosed": "Les inscriptions ne sont pas encore ouvertes.",
   "canCheckTitle": "On peut vérifier",
   "canCheckBody": "Dis-nous ton université. Une personne regarde et t’écrit.",
   "askCheck": "Demander une vérification",

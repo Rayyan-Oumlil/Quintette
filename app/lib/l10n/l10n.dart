@@ -190,6 +190,12 @@ abstract class L10n {
   /// **'Aucun compte avec ce courriel. Tu peux commencer par « Commencer ».'**
   String get emailNoAccount;
 
+  /// No description provided for @emailSignupsClosed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les inscriptions ne sont pas encore ouvertes.'**
+  String get emailSignupsClosed;
+
   /// No description provided for @canCheckTitle.
   ///
   /// In fr, this message translates to:

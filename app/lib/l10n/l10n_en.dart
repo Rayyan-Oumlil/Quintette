@@ -63,6 +63,9 @@ class L10nEn extends L10n {
       'No account with this email. You can start with “Get started”.';
 
   @override
+  String get emailSignupsClosed => 'Sign-ups are not open yet.';
+
+  @override
   String get canCheckTitle => 'We can check';
 
   @override

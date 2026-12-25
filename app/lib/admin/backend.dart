@@ -213,8 +213,12 @@ class SupabaseAdminBackend implements AdminBackend {
       });
 
   @override
-  Future<void> sendCode(String email) =>
-      guardBackend(() => _client.auth.signInWithOtp(email: email, shouldCreateUser: false));
+  Future<void> sendCode(String email) => guardBackend(() => _client.auth.signInWithOtp(
+        email: email,
+        shouldCreateUser: false,
+        // A link in the email would otherwise open the students' app.
+        emailRedirectTo: Uri.base.origin,
+      ));
 
   @override
   Future<void> verifyCode(String email, String code) =>

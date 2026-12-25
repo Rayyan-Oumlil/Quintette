@@ -93,6 +93,7 @@ extension Words on L10n {
         'bad_code' => codeWrong,
         'unknown_domain' => emailUnknown,
         'no_account' => emailNoAccount,
+        'signups_closed' => emailSignupsClosed,
         'bad_email' => emailInvalid,
         'bad_first_name' => firstNameInvalid,
         'slow_down' => slowDown,

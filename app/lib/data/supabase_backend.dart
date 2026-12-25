@@ -20,7 +20,8 @@ Future<T> guardBackend<T>(Future<T> Function() run) async {
     throw BackendException(switch (e.code) {
       _ when e.message.contains('unknown_domain') => 'unknown_domain',
       'otp_expired' || 'mfa_verification_failed' => 'bad_code',
-      'otp_disabled' || 'signup_disabled' || 'user_not_found' => 'no_account',
+      'signup_disabled' => 'signups_closed',
+      'otp_disabled' || 'user_not_found' => 'no_account',
       'over_email_send_rate_limit' => 'email_limit',
       'over_request_rate_limit' => 'slow_down',
       _ => 'unknown',

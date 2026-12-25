@@ -63,6 +63,10 @@ class L10nFr extends L10n {
       'Aucun compte avec ce courriel. Tu peux commencer par « Commencer ».';
 
   @override
+  String get emailSignupsClosed =>
+      'Les inscriptions ne sont pas encore ouvertes.';
+
+  @override
   String get canCheckTitle => 'On peut vérifier';
 
   @override

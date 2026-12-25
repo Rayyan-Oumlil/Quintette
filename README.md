@@ -70,6 +70,44 @@ Nobody sees a report about themselves, so have two people on the team. Every
 action on a report is recorded in `moderation_log`. Suspending someone takes them
 out of their coming groups at once.
 
+## Put it online
+
+Two separate websites on [Cloudflare Pages](https://pages.cloudflare.com), free:
+
+| Site | Address (if the name is free) | What it is |
+| --- | --- | --- |
+| `app` | https://quintette.pages.dev | What students use |
+| `team` | https://quintette-equipe.pages.dev | The team's page |
+
+Nothing goes online on its own, not even after a merge. Someone starts it in GitHub:
+**Actions > Publish > Run workflow**, once per site.
+
+Before the first time:
+
+1. Create a free Cloudflare account. In its dashboard, create an API token whose only
+   permission is **Account > Cloudflare Pages > Edit**.
+2. In GitHub, under **Settings > Secrets and variables > Actions**, add the secrets
+   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+3. In Supabase, turn off **Allow new users to sign up** (Authentication settings) until
+   students may join. The app then says that sign-ups are not open yet.
+
+After it, use the addresses Cloudflare shows. If a name was taken, it adds letters to it.
+
+1. Supabase, **Authentication > URL Configuration**: set the Site URL to the app's address,
+   and add the team page's address to the Redirect URLs. Without this, the links in sign-in
+   emails still go to `localhost`.
+2. Set `APP_URL` and `TEAM_URL` for the emails (see Emails).
+
+The server's address and public key are in `app/env/live.json`. Both are readable in any
+published app, so they are not secrets. The build stops if the key is not a publishable one.
+To build a site on your own computer: `dart run tool/build_site.dart app live`, in `app/`.
+That script also writes the security headers. They only let a site talk to itself
+and to our server, so a new outside service must be added there. Search engines are asked
+to stay away from both sites: remove `X-Robots-Tag` for the app when it opens.
+
+On an iPhone, the web app can be added to the Home Screen. A sign-in link from an email
+opens in Safari, not in that Home Screen app, so signing in there needs the six-digit code.
+
 ## Test it
 
 ```
@@ -161,7 +199,8 @@ select vault.create_secret('<the same random text>', 'send_emails_key');
 - [ ] Have a lawyer review the consent texts, then write the privacy policy and the group rules.
 - [ ] Replace the invented places in `supabase/seed.sql` with real public ones, in the database only.
 - [ ] Name two people who read reports, and publish a safety address.
-- [ ] Put the team's page on its own web address, and link the code app of everyone in `admins`.
+- [ ] Put both sites online (see above), then link the code app of everyone in `admins`.
 - [ ] Set up the emails (see above) and check that a test report reaches the team.
 - [ ] Publish the privacy policy, and build the app with `--dart-define=PRIVACY_URL=https://.../{lang}`.
-- [ ] Phone notifications. They need an Apple developer account. Until then, reminders go by email only.
+- [ ] Phone notifications. An App Store version needs an Apple developer account. The web version can send them
+  without one, but on iPhone only from the Home Screen. Until then, reminders go by email only.

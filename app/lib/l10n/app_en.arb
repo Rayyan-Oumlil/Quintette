@@ -16,6 +16,7 @@
   "emailInvalid": "Check your email. The @ may be missing.",
   "emailUnknown": "We don’t know this address yet.",
   "emailNoAccount": "No account with this email. You can start with “Get started”.",
+  "emailSignupsClosed": "Sign-ups are not open yet.",
   "canCheckTitle": "We can check",
   "canCheckBody": "Tell us your university. A person will look and write to you.",
   "askCheck": "Ask for a check",
