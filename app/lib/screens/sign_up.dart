@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
+import '../config.dart';
 import '../drawings.dart';
 import '../format.dart';
 import '../l10n/l10n.dart';
@@ -90,7 +91,11 @@ class _EmailScreenState extends State<EmailScreen> with Acting {
       setState(() => errorCode = 'bad_email');
       return;
     }
-    final backend = AppScope.read(context).backend;
+    final AppState(:backend, :openDemo) = AppScope.read(context);
+    if (email == reviewEmail && openDemo != null) {
+      openDemo();
+      return;
+    }
     if (widget.newAccount) {
       var known = false;
       if (!await act(() async => known = await backend.isUniversityEmail(email))) return;

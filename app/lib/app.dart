@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app_state.dart';
 import 'config.dart';
@@ -9,6 +10,11 @@ import 'screens/profile.dart';
 import 'screens/sign_up.dart';
 import 'theme.dart';
 import 'widgets.dart';
+
+/// Replaces the app on the screen with the demo, until the app is closed. The real
+/// one stays signed out behind it.
+void openDemo(SharedPreferences prefs) =>
+    runApp(CampusApp(key: UniqueKey(), state: AppState(DemoBackend(), prefs)..start()));
 
 class CampusApp extends StatefulWidget {
   const CampusApp({super.key, required this.state});

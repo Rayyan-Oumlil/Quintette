@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -19,7 +20,8 @@ Future<void> main() async {
     await Supabase.initialize(url: supabaseUrl, publishableKey: supabaseKey);
     backend = SupabaseBackend(Supabase.instance.client);
   }
-  final state = AppState(backend, prefs);
+  final phoneApp = !kIsWeb && backend is! DemoBackend;
+  final state = AppState(backend, prefs, openDemo: phoneApp ? () => openDemo(prefs) : null);
   runApp(CampusApp(state: state));
   await state.start();
 }

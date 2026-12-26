@@ -156,6 +156,12 @@ Google Play needs a developer account (US$25 once) and a permanent signing key, 
 The app IDs can't change after the first upload to a store. The version people see is in
 `app/pubspec.yaml`.
 
+Apple's and Google's reviewers have no university address. In the phone app, typing
+`review@quintette.example` instead of one opens the demo, with invented people and the code
+`123456`. It never reaches the server, so it gets no one past the university check. Closing
+the app brings back the real one. Give reviewers that address and code. Apple asks to agree
+to a demo beforehand, so write to them first.
+
 The link in a sign-in email opens the phone app if `ca.campusmeetups://login` is in
 Supabase's Redirect URLs (**Authentication > URL Configuration**). Otherwise it opens the
 website. Open it on the phone that asked for it.

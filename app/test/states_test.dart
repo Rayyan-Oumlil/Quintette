@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:campus_meetups/app.dart';
 import 'package:campus_meetups/app_state.dart';
+import 'package:campus_meetups/config.dart';
 import 'package:campus_meetups/data/backend.dart';
+import 'package:campus_meetups/data/demo_backend.dart';
 import 'package:campus_meetups/data/models.dart';
 import 'package:campus_meetups/format.dart';
 import 'package:campus_meetups/l10n/l10n.dart';
@@ -51,6 +53,11 @@ class FakeBackend extends Backend {
   Future<void> setLocale(String locale) async {}
   @override
   Future<void> signOut() async => _check();
+  @override
+  Future<bool> isUniversityEmail(String email) async {
+    calls.add('check $email');
+    return false;
+  }
   @override
   Future<Me?> getMe() async {
     _check();
@@ -267,6 +274,7 @@ void main() {
     Size size = const Size(390, 844),
     double scale = 1,
     bool light = false,
+    bool demo = false,
   }) async {
     SharedPreferences.setMockInitialValues({'locale': locale});
     tester.view.physicalSize = size;
@@ -274,7 +282,8 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = scale;
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    state = AppState(backend, await SharedPreferences.getInstance());
+    final prefs = await SharedPreferences.getInstance();
+    state = AppState(backend, prefs, openDemo: demo ? () => openDemo(prefs) : null);
     if (light) state.setTheme(ThemeMode.light);
     await tester.pumpWidget(CampusApp(state: state));
     unawaited(state.start());
@@ -428,6 +437,37 @@ void main() {
     backend.linkOpened.add(null);
     await tester.pumpAndSettle();
     expect(find.text(l.welcomeTitle), findsNothing);
+  });
+
+  testWidgets('the reviewers’ address opens the demo, without a word to the server', (tester) async {
+    for (final newAccount in [true, false]) {
+      final server = FakeBackend();
+      final l = await launch(tester, server, tab: 2, demo: true);
+      await tap(tester, l.signOut);
+      await tap(tester, newAccount ? l.start : l.haveAccount);
+      await tester.enterText(find.byType(TextField), ' Review@quintette.example ');
+      await tap(tester, l.continueLabel);
+      expect(find.text('${l.demoNotice} ${l.demoCode}'), findsOneWidget);
+      expect(find.text(l.welcomeTitle), findsOneWidget);
+      expect(server.calls, isEmpty);
+      expect(tester.widget<CampusApp>(find.byType(CampusApp)).state.backend, isA<DemoBackend>());
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('any other address, or the website, asks the server', (tester) async {
+    for (final (demo, email) in [(true, 'review@quintette.example.com'), (false, reviewEmail)]) {
+      final server = FakeBackend();
+      final l = await launch(tester, server, tab: 2, demo: demo);
+      await tap(tester, l.signOut);
+      await tap(tester, l.start);
+      await tester.enterText(find.byType(TextField), email);
+      await tap(tester, l.continueLabel);
+      expect(server.calls, ['check $email']);
+      expect(find.text(l.emailUnknown), findsOneWidget);
+      expect(find.textContaining(l.demoNotice), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    }
   });
 
   testWidgets('signing out works without a connection', (tester) async {

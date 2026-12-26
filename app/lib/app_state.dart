@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'config.dart';
 import 'data/backend.dart';
 import 'data/models.dart';
 import 'notifications.dart';
@@ -13,7 +14,7 @@ enum Stage { loading, failed, signedOut, needsProfile, ready }
 /// What several screens share. Each list keeps its last good value, so an
 /// error never empties a screen that already had something to show.
 class AppState extends ChangeNotifier {
-  AppState(this.backend, this._prefs) : notifications = Notifications(backend, _prefs) {
+  AppState(this.backend, this._prefs, {this.openDemo}) : notifications = Notifications(backend, _prefs) {
     final saved = _prefs.getString('locale');
     if (saved != null) locale = Locale(saved);
     themeMode = _prefs.getString('theme') == 'light' ? ThemeMode.light : ThemeMode.dark;
@@ -25,6 +26,9 @@ class AppState extends ChangeNotifier {
 
   final Backend backend;
   final Notifications notifications;
+
+  /// For the stores' reviewers, in the phone app only: see [reviewEmail].
+  final VoidCallback? openDemo;
   final SharedPreferences _prefs;
   late final StreamSubscription<void> _signedOut;
   late final StreamSubscription<void> _sessionStarted;
