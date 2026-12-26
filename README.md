@@ -20,7 +20,7 @@ flutter run -d chrome
 ```
 
 Without a server address, the app is a demo with invented people. The code is
-always `123456`, use any address at a listed university (`you@uqam.ca`), and
+always `123456`, use any address at a listed university (`you@courrier.uqam.ca`), and
 **Avancer le temps** moves the week forward. Nothing leaves the browser.
 
 ## Run it with a local server
@@ -195,7 +195,7 @@ select vault.create_secret('<the same random text>', 'send_emails_key');
 - [ ] Create the Supabase project in Canada (Central), and connect an email service for the codes.
 - [ ] Apply every file of `supabase/migrations` to that project, the newest included, before
   putting the matching version of the app online.
-- [ ] Check every university address in `20261225080100_reference_data.sql` by hand. They were written from memory.
+- [ ] Confirm the university addresses marked "Not confirmed" in `supabase/university-domains.md`. The others were checked on each university's site.
 - [ ] Have a lawyer review the consent texts, then write the privacy policy and the group rules.
 - [ ] Replace the invented places in `supabase/seed.sql` with real public ones, in the database only.
 - [ ] Name two people who read reports, and publish a safety address.

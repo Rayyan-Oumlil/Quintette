@@ -9,7 +9,7 @@ insert into auth.users (instance_id, id, aud, role, email, email_confirmed_at, c
   confirmation_token, recovery_token, email_change, email_change_token_new)
 select '00000000-0000-0000-0000-000000000000', ('00000000-0000-4000-8000-00000000000' || n)::uuid,
   'authenticated', 'authenticated', 'demo' || n || '@' || domain, now(), now(), now(), '', '', '', ''
-from (values (1, 'umontreal.ca'), (2, 'mcgill.ca'), (3, 'concordia.ca'), (4, 'etsmtl.ca'), (5, 'umontreal.ca')) t (n, domain);
+from (values (1, 'umontreal.ca'), (2, 'mail.mcgill.ca'), (3, 'live.concordia.ca'), (4, 'ens.etsmtl.ca'), (5, 'umontreal.ca')) t (n, domain);
 
 insert into public.profiles (id, first_name, university_id, languages, interests) values
   ('00000000-0000-4000-8000-000000000001', 'Inès', 'udem', '{fr,en}', '{coffee,city}'),
