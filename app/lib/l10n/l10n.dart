@@ -1845,6 +1845,72 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'La politique n’est pas encore publiée.'**
   String get privacyPolicySoon;
+
+  /// No description provided for @notifications.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
+
+  /// No description provided for @notificationsOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activées'**
+  String get notificationsOn;
+
+  /// No description provided for @notificationsOff.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactivées'**
+  String get notificationsOff;
+
+  /// No description provided for @notificationsOnBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton invitation, la confirmation de la veille, une sortie annulée et la question d’après sortie.'**
+  String get notificationsOnBody;
+
+  /// No description provided for @notificationsOffBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce téléphone reste silencieux. Tu reçois toujours les courriels que tu as choisis.'**
+  String get notificationsOffBody;
+
+  /// No description provided for @notificationsMessages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les nouveaux messages de mon groupe'**
+  String get notificationsMessages;
+
+  /// No description provided for @notificationsRefused.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton iPhone les bloque'**
+  String get notificationsRefused;
+
+  /// No description provided for @notificationsRefusedBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autorise les notifications de Quintette dans les réglages de l’iPhone.'**
+  String get notificationsRefusedBody;
+
+  /// No description provided for @openPhoneSettings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir les réglages de l’iPhone'**
+  String get openPhoneSettings;
+
+  /// No description provided for @notificationsPrivate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Elles ne montrent jamais un nom, un lieu ou le contenu d’un message.'**
+  String get notificationsPrivate;
+
+  /// No description provided for @notifyMe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Me prévenir quand c’est prêt'**
+  String get notifyMe;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

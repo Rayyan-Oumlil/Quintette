@@ -517,5 +517,16 @@
   "emailRemindersOffBody": "Pense à ouvrir l’app lundi midi et la veille d’une sortie, sinon tu peux perdre ta place.",
   "emailRemindersAlways": "On t’écrit toujours si une sortie est annulée ou si quelque chose touche ton compte.",
   "privacyPolicy": "Politique de confidentialité",
-  "privacyPolicySoon": "La politique n’est pas encore publiée."
+  "privacyPolicySoon": "La politique n’est pas encore publiée.",
+  "notifications": "Notifications",
+  "notificationsOn": "Activées",
+  "notificationsOff": "Désactivées",
+  "notificationsOnBody": "Ton invitation, la confirmation de la veille, une sortie annulée et la question d’après sortie.",
+  "notificationsOffBody": "Ce téléphone reste silencieux. Tu reçois toujours les courriels que tu as choisis.",
+  "notificationsMessages": "Les nouveaux messages de mon groupe",
+  "notificationsRefused": "Ton iPhone les bloque",
+  "notificationsRefusedBody": "Autorise les notifications de Quintette dans les réglages de l’iPhone.",
+  "openPhoneSettings": "Ouvrir les réglages de l’iPhone",
+  "notificationsPrivate": "Elles ne montrent jamais un nom, un lieu ou le contenu d’un message.",
+  "notifyMe": "Me prévenir quand c’est prêt"
 }

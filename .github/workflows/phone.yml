@@ -98,6 +98,9 @@ jobs:
           xcodebuild archive -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release
           -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Quintette.xcarchive"
           CODE_SIGNING_ALLOWED=NO
+      # Leaves in the app what it asks of Apple (notifications), for the signature to keep.
+      - name: Note the entitlements
+        run: codesign --force --sign - --entitlements ios/Runner/Runner.entitlements "$RUNNER_TEMP/Quintette.xcarchive/Products/Applications/Runner.app"
       - name: Sign and send to Apple
         env:
           APPSTORE_KEY: ${{ secrets.APPSTORE_KEY }}
@@ -108,11 +111,23 @@ jobs:
           options="$RUNNER_TEMP/export.plist"
           plutil -create xml1 "$options"
           plutil -insert method -string app-store-connect "$options"
-          plutil -insert destination -string upload "$options"
+          plutil -insert destination -string export "$options"
           plutil -insert signingStyle -string automatic "$options"
           plutil -insert manageAppVersionAndBuildNumber -bool NO "$options"
           plutil -insert teamID -string "$TEAM_ID" "$options"
-          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Quintette.xcarchive" \
-            -exportOptionsPlist "$options" -exportPath "$RUNNER_TEMP/export" \
-            -allowProvisioningUpdates -authenticationKeyPath "$key" \
-            -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID"
+          sign() {
+            xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Quintette.xcarchive" \
+              -exportOptionsPlist "$options" -exportPath "$1" \
+              -allowProvisioningUpdates -authenticationKeyPath "$key" \
+              -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID"
+          }
+          # Signed once to look at it: without the right to notify, the app would stay silent.
+          sign "$RUNNER_TEMP/check"
+          unzip -q "$RUNNER_TEMP"/check/*.ipa -d "$RUNNER_TEMP/check"
+          codesign -d --entitlements - --xml "$RUNNER_TEMP"/check/Payload/Runner.app > "$RUNNER_TEMP/signed.plist"
+          if [ "$(plutil -extract aps-environment raw "$RUNNER_TEMP/signed.plist")" != production ]; then
+            echo "::error::The signed app may not send notifications. Is Push Notifications ticked for the app ID?"
+            exit 1
+          fi
+          plutil -replace destination -string upload "$options"
+          sign "$RUNNER_TEMP/upload"

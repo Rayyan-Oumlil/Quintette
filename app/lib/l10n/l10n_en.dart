@@ -973,4 +973,41 @@ class L10nEn extends L10n {
 
   @override
   String get privacyPolicySoon => 'The policy is not published yet.';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get notificationsOn => 'On';
+
+  @override
+  String get notificationsOff => 'Off';
+
+  @override
+  String get notificationsOnBody =>
+      'Your invitation, the check the day before, a cancelled meetup and the question afterwards.';
+
+  @override
+  String get notificationsOffBody =>
+      'This phone stays quiet. You still get the emails you chose.';
+
+  @override
+  String get notificationsMessages => 'New messages in my group';
+
+  @override
+  String get notificationsRefused => 'Your iPhone blocks them';
+
+  @override
+  String get notificationsRefusedBody =>
+      'Allow notifications for Quintette in the iPhone’s settings.';
+
+  @override
+  String get openPhoneSettings => 'Open the iPhone’s settings';
+
+  @override
+  String get notificationsPrivate =>
+      'They never show a name, a place or what a message says.';
+
+  @override
+  String get notifyMe => 'Notify me when it’s ready';
 }

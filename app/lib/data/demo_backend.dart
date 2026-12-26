@@ -126,6 +126,12 @@ class DemoBackend extends Backend {
     _me = _changed(emailReminders: on);
   }
 
+  @override
+  Future<void> saveDevice(String token, {required bool messages}) => _step();
+
+  @override
+  Future<void> forgetDevice(String token) => _step();
+
   static final _cities = [
     CityChoice(id: 'montreal', name: 'Montréal', open: true),
     CityChoice(id: 'halifax', name: 'Halifax', open: false),

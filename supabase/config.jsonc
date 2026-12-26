@@ -484,8 +484,9 @@
   },
 
   "functions": {
-    // Called by the database with its own key, not by a signed-in person.
+    // Called by the database with their own key, not by a signed-in person.
     "send-emails": { "verify_jwt": false },
+    "send-pushes": { "verify_jwt": false },
   },
 
   "analytics": {

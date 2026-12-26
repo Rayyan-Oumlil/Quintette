@@ -44,14 +44,16 @@ export const saveInVault = (name: string, value: string) =>
   then (select vault.update_secret(id, ${quote(value)})::text from vault.secrets where name = ${quote(name)})
   else vault.create_secret(${quote(value)}, ${quote(name)})::text end;`;
 
-function need(name: string): string {
+export function need(name: string): string {
   const value = Deno.env.get(name)?.trim();
   if (!value) throw new Error(`${name} is missing`);
   return value;
 }
 
-export async function main(mode: string) {
-  const here = new URL("./", import.meta.url);
+const here = new URL("./", import.meta.url);
+
+/** The real project, through Supabase's management API. */
+export function openProject() {
   const url: string = JSON.parse(Deno.readTextFileSync(new URL("../app/env/live.json", here))).SUPABASE_URL;
   const project = `https://api.supabase.com/v1/projects/${new URL(url).hostname.split(".")[0]}`;
   const token = need("SUPABASE_ACCESS_TOKEN");
@@ -68,6 +70,32 @@ export async function main(mode: string) {
     return text ? JSON.parse(text) : null;
   }
   const sql = (query: string) => api("POST", "/database/query", { query });
+  return { url, api, sql };
+}
+
+/** The function and the database share a password. Running this again keeps it. */
+export async function sharedKey(sql: (query: string) => Promise<{ key: string }[]>, name: string): Promise<string> {
+  const saved = await sql(`select decrypted_secret as key from vault.decrypted_secrets where name = ${quote(name)};`);
+  const key = saved[0]?.key ??
+    Array.from(crypto.getRandomValues(new Uint8Array(32)), (b) => b.toString(16).padStart(2, "0")).join("");
+  if (Deno.env.get("GITHUB_ACTIONS")) console.log(`::add-mask::${key}`);
+  return key;
+}
+
+/** Asks a function if its service accepts us. New secrets take a moment to reach it. */
+export async function askReady(sender: string, key: string): Promise<{ ready: boolean; answer: string }> {
+  let answer = "";
+  for (let tries = 0; tries < 12; tries++) {
+    const response = await fetch(`${sender}?check`, { method: "POST", headers: { "x-key": key } });
+    answer = response.ok ? await response.text() : `status ${response.status}`;
+    if (response.ok && JSON.parse(answer).ready) return { ready: true, answer };
+    await new Promise((done) => setTimeout(done, 5000));
+  }
+  return { ready: false, answer };
+}
+
+export async function main(mode: string) {
+  const { url, api, sql } = openProject();
 
   const wanted = wantedSettings(
     parse(Deno.readTextFileSync(new URL("config.jsonc", here))),
@@ -84,12 +112,7 @@ export async function main(mode: string) {
     };
     if (!/^[^\s@<>]+@[^\s@<>]+$/.test(smtp.from)) throw new Error("EMAIL_FROM must be only an address");
 
-    // The function and the database share a password. Running this again keeps it.
-    const saved = await sql("select decrypted_secret as key from vault.decrypted_secrets where name = 'send_emails_key';");
-    const key: string = saved[0]?.key ??
-      Array.from(crypto.getRandomValues(new Uint8Array(32)), (b) => b.toString(16).padStart(2, "0")).join("");
-    if (Deno.env.get("GITHUB_ACTIONS")) console.log(`::add-mask::${key}`);
-
+    const key = await sharedKey(sql, "send_emails_key");
     await api("POST", "/secrets", Object.entries({
       SEND_EMAILS_KEY: key,
       SMTP_HOST: smtp.host,
@@ -103,15 +126,8 @@ export async function main(mode: string) {
 
     // Sign-in codes only move to the email service once it accepts our password.
     const sender = `${url}/functions/v1/send-emails`;
-    let answer = "";
-    for (let tries = 0; tries < 12; tries++) {
-      const response = await fetch(`${sender}?check`, { method: "POST", headers: { "x-key": key } });
-      answer = response.ok ? await response.text() : `status ${response.status}`;
-      if (response.ok && JSON.parse(answer).ready) break;
-      // New secrets take a moment to reach the function.
-      await new Promise((done) => setTimeout(done, 5000));
-    }
-    if (!answer.includes('"ready":true')) {
+    const { ready, answer } = await askReady(sender, key);
+    if (!ready) {
       throw new Error(`The email service did not accept us (${answer}). Sign-in emails were not changed.`);
     }
     await sql(saveInVault("send_emails_url", sender) + "\n" + saveInVault("send_emails_key", key));

@@ -109,6 +109,13 @@ class SupabaseBackend extends Backend {
   Future<void> setEmailReminders(bool on) => _call('set_email_reminders', {'p_on': on});
 
   @override
+  Future<void> saveDevice(String token, {required bool messages}) =>
+      _call('save_device', {'p_token': token, 'p_messages': messages});
+
+  @override
+  Future<void> forgetDevice(String token) => _call('forget_device', {'p_token': token});
+
+  @override
   Future<List<CityChoice>> getCities() => _list('get_cities', CityChoice.fromJson);
 
   @override

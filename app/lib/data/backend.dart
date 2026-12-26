@@ -39,6 +39,10 @@ abstract class Backend {
   Future<void> setLocale(String locale);
   Future<void> setEmailReminders(bool on);
 
+  /// Sends notifications to this phone. [token] is the address that Apple gave it.
+  Future<void> saveDevice(String token, {required bool messages});
+  Future<void> forgetDevice(String token);
+
   /// Open cities first.
   Future<List<CityChoice>> getCities();
   Future<void> setCity(String cityId);

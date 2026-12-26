@@ -1,4 +1,5 @@
-import { compose, type Email, moment } from "./texts.ts";
+import { moment } from "../_shared/moment.ts";
+import { compose, type Email } from "./texts.ts";
 
 const links = { app: "https://app.example/?a=1&b=2", team: "https://team.example" };
 const email = (over: Partial<Email>): Email => ({

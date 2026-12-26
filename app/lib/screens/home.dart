@@ -19,12 +19,16 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   int _tab = 0;
+  late final ValueNotifier<int?> _opened;
   late final Timer _timer;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _opened = AppScope.read(context).notifications.tab..addListener(_openTab);
+    _tab = _opened.value ?? 0;
+    _opened.value = null;
     // Keeps deadlines and seats right while the app stays open.
     _timer = Timer.periodic(const Duration(minutes: 1), (_) => _refresh());
   }
@@ -32,13 +36,26 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   @override
   void dispose() {
     _timer.cancel();
+    _opened.removeListener(_openTab);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _refresh();
+    if (state != AppLifecycleState.resumed) return;
+    _refresh();
+    AppScope.read(context).notifications.sync().ignore();
+  }
+
+  /// A notification was tapped.
+  void _openTab() {
+    final tab = _opened.value;
+    if (tab == null || !mounted) return;
+    _opened.value = null;
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    setState(() => _tab = tab);
+    _refresh();
   }
 
   void _refresh() {

@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'data/backend.dart';
 import 'data/models.dart';
+import 'notifications.dart';
 
 /// Where the person is: not signed in, signed in without a profile, or in the app.
 enum Stage { loading, failed, signedOut, needsProfile, ready }
@@ -12,7 +13,7 @@ enum Stage { loading, failed, signedOut, needsProfile, ready }
 /// What several screens share. Each list keeps its last good value, so an
 /// error never empties a screen that already had something to show.
 class AppState extends ChangeNotifier {
-  AppState(this.backend, this._prefs) {
+  AppState(this.backend, this._prefs) : notifications = Notifications(backend, _prefs) {
     final saved = _prefs.getString('locale');
     if (saved != null) locale = Locale(saved);
     themeMode = _prefs.getString('theme') == 'light' ? ThemeMode.light : ThemeMode.dark;
@@ -23,6 +24,7 @@ class AppState extends ChangeNotifier {
   }
 
   final Backend backend;
+  final Notifications notifications;
   final SharedPreferences _prefs;
   late final StreamSubscription<void> _signedOut;
   late final StreamSubscription<void> _sessionStarted;
@@ -46,6 +48,7 @@ class AppState extends ChangeNotifier {
   void dispose() {
     _signedOut.cancel();
     _sessionStarted.cancel();
+    notifications.dispose();
     super.dispose();
   }
 
@@ -85,7 +88,9 @@ class AppState extends ChangeNotifier {
       stage = Stage.failed;
     }
     notifyListeners();
-    if (stage == Stage.ready) await refresh();
+    if (stage != Stage.ready) return;
+    notifications.sync().ignore();
+    await refresh();
   }
 
   Future<void> refresh() async {
@@ -142,6 +147,7 @@ class AppState extends ChangeNotifier {
     weekFailed = false;
     groupsFailed = false;
     consents = {};
+    notifications.stop().ignore();
     notifyListeners();
   }
 }

@@ -1,0 +1,43 @@
+name: Notifications
+
+# Connects the real server to Apple's notifications. Only runs when someone starts it
+# by hand: Actions > Notifications > Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: check only shows what is set. connect sets everything.
+        type: choice
+        options: [check, connect]
+
+permissions:
+  contents: read
+
+concurrency: notifications
+
+jobs:
+  notifications:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - uses: supabase/setup-cli@v1
+        if: inputs.mode == 'connect'
+        with:
+          version: 3.8.0
+      - if: inputs.mode == 'connect'
+        run: |
+          project=$(jq -r .SUPABASE_URL app/env/live.json | sed -E 's#https://([a-z]+)\..*#\1#')
+          supabase functions deploy send-pushes --use-api --project-ref "$project"
+      - run: deno run -A supabase/connect_notifications.ts "$MODE"
+        env:
+          MODE: ${{ inputs.mode }}
+          APNS_KEY: ${{ secrets.APNS_KEY }}
+          APNS_KEY_ID: ${{ secrets.APNS_KEY_ID }}
+          APNS_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}

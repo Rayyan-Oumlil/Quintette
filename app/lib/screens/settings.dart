@@ -6,6 +6,7 @@ import '../data/backend.dart';
 import '../data/models.dart';
 import '../format.dart';
 import '../l10n/l10n.dart';
+import '../notifications.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'chat.dart';
@@ -57,6 +58,14 @@ class SettingsScreen extends StatelessWidget {
                 icon: Icons.mail_outline_rounded,
                 value: me.emailReminders ? l.emailRemindersOn : l.emailRemindersOff,
                 onTap: () => open(context, const RemindersScreen())),
+            if (Notifications.supported)
+              ListenableBuilder(
+                listenable: state.notifications,
+                builder: (context, _) => LinkRow(l.notifications,
+                    icon: Icons.notifications_none_rounded,
+                    value: state.notifications.on ? l.notificationsOn : l.notificationsOff,
+                    onTap: () => open(context, const NotificationsScreen())),
+              ),
             LinkRow(l.appearance,
                 icon: Icons.dark_mode_outlined,
                 value: state.themeMode == ThemeMode.light ? l.light : l.dark,
@@ -189,6 +198,71 @@ class _RemindersScreenState extends State<RemindersScreen> with Acting {
         ?errorLine,
         SupportText(l.emailRemindersAlways, small: true),
       ],
+    );
+  }
+}
+
+class NotificationsScreen extends StatefulWidget {
+  const NotificationsScreen({super.key});
+
+  @override
+  State<NotificationsScreen> createState() => _NotificationsScreenState();
+}
+
+class _NotificationsScreenState extends State<NotificationsScreen> with Acting {
+  @override
+  Widget build(BuildContext context) {
+    final n = AppScope.of(context).notifications;
+    final l = L10n.of(context);
+    return ListenableBuilder(
+      listenable: n,
+      builder: (context, _) => ScreenFrame(
+        back: true,
+        actions: [
+          ?errorLine,
+          // Once refused, only the phone's own settings can allow them.
+          if (n.wanted && n.permission == Permission.refused)
+            AppButton(l.openPhoneSettings, onPressed: n.openPhoneSettings),
+        ],
+        children: [
+          ScreenTitle(l.notifications),
+          RadioCard(
+            title: l.notificationsOn, body: l.notificationsOnBody, chosen: n.on, onTap: () => act(n.turnOn)),
+          RadioCard(
+            title: l.notificationsOff, body: l.notificationsOffBody, chosen: !n.on, onTap: () => act(n.turnOff)),
+          if (n.on)
+            CheckRow(
+              label: l.notificationsMessages,
+              value: n.messages,
+              onChanged: (value) => act(() => n.setMessages(value))),
+          if (n.wanted && n.permission == Permission.refused)
+            Notice(title: l.notificationsRefused, body: l.notificationsRefusedBody),
+          SupportText(l.notificationsPrivate, small: true),
+        ],
+      ),
+    );
+  }
+}
+
+/// Proposes notifications once the person waits for a group. Shows nothing after
+/// they answered, or where there are none.
+class NotificationsOffer extends StatefulWidget {
+  const NotificationsOffer({super.key});
+
+  @override
+  State<NotificationsOffer> createState() => _NotificationsOfferState();
+}
+
+class _NotificationsOfferState extends State<NotificationsOffer> with Acting {
+  @override
+  Widget build(BuildContext context) {
+    final n = AppScope.of(context).notifications;
+    return ListenableBuilder(
+      listenable: n,
+      // Settings shows whether it worked, and the app tries again when it opens.
+      builder: (context, _) => n.canOffer
+          ? AppButton(L10n.of(context).notifyMe, busy: busy, onPressed: () => act(n.turnOn))
+          : const SizedBox.shrink(),
     );
   }
 }

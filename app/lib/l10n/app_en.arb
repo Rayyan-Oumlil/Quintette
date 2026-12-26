@@ -291,5 +291,16 @@
   "emailRemindersOffBody": "Remember to open the app on Monday at noon and the day before a meetup, or you may lose your seat.",
   "emailRemindersAlways": "We always write to you if a meetup is cancelled or something affects your account.",
   "privacyPolicy": "Privacy policy",
-  "privacyPolicySoon": "The policy is not published yet."
+  "privacyPolicySoon": "The policy is not published yet.",
+  "notifications": "Notifications",
+  "notificationsOn": "On",
+  "notificationsOff": "Off",
+  "notificationsOnBody": "Your invitation, the check the day before, a cancelled meetup and the question afterwards.",
+  "notificationsOffBody": "This phone stays quiet. You still get the emails you chose.",
+  "notificationsMessages": "New messages in my group",
+  "notificationsRefused": "Your iPhone blocks them",
+  "notificationsRefusedBody": "Allow notifications for Quintette in the iPhone’s settings.",
+  "openPhoneSettings": "Open the iPhone’s settings",
+  "notificationsPrivate": "They never show a name, a place or what a message says.",
+  "notifyMe": "Notify me when it’s ready"
 }

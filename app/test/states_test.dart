@@ -7,8 +7,10 @@ import 'package:campus_meetups/data/models.dart';
 import 'package:campus_meetups/format.dart';
 import 'package:campus_meetups/l10n/l10n.dart';
 import 'package:campus_meetups/widgets.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test/flutter_test.dart' as tests show group;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -81,6 +83,10 @@ class FakeBackend extends Backend {
       ];
   @override
   Future<void> setCity(String cityId) async => throw BackendException('city_busy');
+  @override
+  Future<void> saveDevice(String token, {required bool messages}) async => calls.add('save $token $messages');
+  @override
+  Future<void> forgetDevice(String token) async => calls.add('forget $token');
   @override
   Future<void> contestNoShow(String groupId) async => calls.add('contest $groupId');
   @override
@@ -465,5 +471,92 @@ void main() {
       await settle(tester);
     }
     expect(find.byType(LinkRow), findsWidgets);
+  });
+
+  tests.group('iPhone notifications', () {
+    late List<String> asked;
+    late String permission;
+    int? launchTab;
+    const channel = MethodChannel('quintette/notifications');
+
+    setUp(() {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      asked = [];
+      permission = 'unasked';
+      launchTab = null;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
+        asked.add(call.method);
+        switch (call.method) {
+          case 'request':
+            permission = permission == 'unasked' ? 'allowed' : permission;
+            return permission;
+          case 'status':
+            return permission;
+          case 'register':
+            return 'abc';
+          case 'launchTab':
+            final tab = launchTab;
+            launchTab = null;
+            return tab;
+        }
+        return null;
+      });
+    });
+    tearDown(() => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, null));
+
+    // The override must be gone before the test ends, not in tearDown.
+    void iPhoneTest(String name, Future<void> Function(WidgetTester) body) => testWidgets(name, (tester) async {
+          try {
+            await body(tester);
+          } finally {
+            debugDefaultTargetPlatformOverride = null;
+          }
+        });
+
+    iPhoneTest('are proposed while waiting for a group, once', (tester) async {
+      final backend = FakeBackend()..slots = [slot('thu', 7, status: ChoiceStatus.open)];
+      final l = await launch(tester, backend, tab: 0, size: const Size(320, 568), scale: 2);
+      expect(asked, isNot(contains('request')));
+      await tap(tester, l.notifyMe);
+      expect(backend.calls, ['save abc true']);
+      expect(find.text(l.notifyMe), findsNothing);
+    });
+
+    iPhoneTest('can be changed in the settings', (tester) async {
+      final backend = FakeBackend();
+      final l = await launch(tester, backend, tab: 2, size: const Size(320, 568), scale: 2);
+      await tap(tester, l.notifications);
+      await tap(tester, l.notificationsOn);
+      await tap(tester, l.notificationsMessages);
+      await tap(tester, l.notificationsOff);
+      expect(backend.calls, ['save abc true', 'save abc false', 'forget abc']);
+      expect(asked.last, 'unregister');
+      expect(find.text(l.notificationsMessages), findsNothing);
+    });
+
+    iPhoneTest('refused in the phone lead to its settings', (tester) async {
+      permission = 'refused';
+      final backend = FakeBackend();
+      final l = await launch(tester, backend, tab: 2, size: const Size(320, 568), scale: 2);
+      await tap(tester, l.notifications);
+      expect(find.text(l.openPhoneSettings), findsNothing);
+      await tap(tester, l.notificationsOn);
+      expect(find.text(l.notificationsRefused), findsOneWidget);
+      await tap(tester, l.openPhoneSettings);
+      expect(asked.last, 'openSettings');
+      expect(backend.calls, isEmpty);
+    });
+
+    iPhoneTest('open their tab when tapped, and stop after signing out', (tester) async {
+      final backend = FakeBackend();
+      final l = await launch(tester, backend, tab: 0);
+      launchTab = 2;
+      await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
+        channel.name, const StandardMethodCodec().encodeMethodCall(const MethodCall('opened')), (_) {});
+      await settle(tester);
+      expect(find.text(l.signOut), findsOneWidget);
+      await tap(tester, l.signOut);
+      expect(asked.last, 'unregister');
+    });
   });
 }

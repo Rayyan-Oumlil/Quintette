@@ -62,5 +62,5 @@ jobs:
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
-      - run: deno check supabase/functions/send-emails/index.ts supabase/connect_emails.ts
-      - run: deno test --allow-read supabase
+      - run: deno check supabase/functions/send-emails/index.ts supabase/functions/send-pushes/index.ts supabase/connect_emails.ts supabase/connect_notifications.ts
+      - run: deno test --allow-read --allow-net=localhost,0.0.0.0 supabase

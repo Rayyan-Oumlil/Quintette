@@ -5,6 +5,7 @@ import '../data/models.dart';
 import '../drawings.dart';
 import '../format.dart';
 import '../l10n/l10n.dart';
+import '../notifications.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'settings.dart';
@@ -92,6 +93,7 @@ class _WeekScreenState extends State<WeekScreen> with Acting {
         body: l.notedBody(l.names([for (final s in waiting) l.day(s.startsAt)])),
         onRefresh: state.refresh,
         actions: [
+          if (Notifications.supported) const NotificationsOffer(),
           if (saved.isNotEmpty)
             AppButton(l.changeChoice, kind: ButtonKind.text, onPressed: () => setState(() => _editing = true)),
         ],

@@ -141,7 +141,7 @@ workflow**, and chooses the real server (`live`) or invented people (`demo`).
 1. Join the [Apple Developer Program](https://developer.apple.com/programs/enroll/)
    (US$99 a year).
 2. In [Identifiers](https://developer.apple.com/account/resources/identifiers/list),
-   register the app ID `ca.campusmeetups.campusMeetups`. In
+   register the app ID `ca.campusmeetups.campusMeetups` and tick **Push Notifications**. In
    [App Store Connect](https://appstoreconnect.apple.com/apps), create a new iOS app with it.
 3. In App Store Connect, **Users and Access > Integrations**, create a team key with the
    Admin role. Its file downloads only once.
@@ -234,6 +234,28 @@ port 465 (Cyberimpact is the one chosen) and a domain that service has verified.
 It does not open sign-ups. The settings come from `supabase/config.jsonc`, and the
 service and site addresses from `.github/workflows/emails.yml`.
 
+## Notifications
+
+On iPhone, the app can also send what the emails announce, cancelled meetups, answers from
+the team and new messages in a group (one an hour at most). People turn them on in the app,
+separately from the emails. They go straight to Apple, with no other company in between,
+and never say who, where, or what a message is about. Android phones and the website have
+the emails only.
+
+The database works out every minute which are due (`private.due_pushes`) and wakes
+`supabase/functions/send-pushes`. It keeps the address Apple gives each phone until the
+person signs out or turns them off.
+
+To connect the real project, after the iPhone steps above:
+
+1. In [Keys](https://developer.apple.com/account/resources/authkeys/list), create a key with
+   **Apple Push Notifications service (APNs)**. Its file downloads only once.
+2. In GitHub, add the secrets `APNS_KEY` (all the text of that file) and `APNS_KEY_ID`, and
+   `SUPABASE_ACCESS_TOKEN` as for the emails.
+3. **Actions > Notifications > Run workflow**, choose **connect**. It asks Apple if the key
+   works before anything is sent.
+4. Delete the token in Supabase and in GitHub.
+
 ## What is deleted, and when
 
 | What | When |
@@ -271,5 +293,5 @@ service and site addresses from `.github/workflows/emails.yml`.
 - [ ] Set up the emails (see above) and check that a test report reaches the team.
 - [ ] Decide on the Supabase plan. The free one has no automatic backups, and pauses a project after a week with little use.
 - [ ] Publish the privacy policy (see above).
-- [ ] Phone notifications. An App Store version needs an Apple developer account. The web version can send them
-  without one, but on iPhone only from the Home Screen. Until then, reminders go by email only.
+- [ ] Connect the iPhone notifications (see above). They need an Apple developer account. Until then,
+  reminders go by email only.
