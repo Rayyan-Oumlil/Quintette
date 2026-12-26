@@ -6,6 +6,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'privacy_page.dart';
+
 const _entryPoints = {'app': 'lib/main.dart', 'team': 'lib/admin/main.dart'};
 const _fontHost = 'https://fonts.gstatic.com/s/';
 const _fontFolder = 'fallback-fonts';
@@ -24,6 +26,13 @@ Future<void> main(List<String> args) async {
     _fail('${settings.path} must hold the publishable key, never a secret one.');
   }
 
+  // The policy goes online with the app, once its address is in the settings.
+  final hasPolicy = site == 'app' && values['PRIVACY_URL'] != null;
+  final details = readPrivacyDetails();
+  if (hasPolicy && privacyBlanks(details).isNotEmpty) {
+    _fail('privacy/details.json is not complete: ${privacyBlanks(details).join(', ')}.');
+  }
+
   final out = 'build/site/$site';
   final flutter = await Process.start(
     'flutter',
@@ -37,6 +46,7 @@ Future<void> main(List<String> args) async {
   if (await flutter.exitCode != 0) _fail('The build failed.');
 
   await _addFallbackFonts(out);
+  if (hasPolicy) writePrivacyPages('$out/privacy', details);
   File('$out/_headers').writeAsStringSync(_headers(server));
   stdout.writeln('Ready: $out');
 }

@@ -108,6 +108,28 @@ to stay away from both sites: remove `X-Robots-Tag` for the app when it opens.
 On an iPhone, the web app can be added to the Home Screen. A sign-in link from an email
 opens in Safari, not in that Home Screen app, so signing in there needs the six-digit code.
 
+### The privacy policy
+
+Its text is in `app/privacy/fr.html` and `en.html`. It is not online yet. To see it, with
+what is missing marked: `dart run tool/privacy_page.dart`, in `app/`.
+
+To publish it:
+
+1. Fill in `app/privacy/details.json`: who runs Quintette, the address that answers privacy
+   and safety questions, and the date the policy takes effect (`2027-01-31`).
+2. Add `"PRIVACY_URL": "https://quintette.pages.dev/privacy/{lang}"` to `app/env/live.json`.
+3. Publish the `app` site, and make new phone builds. The build stops if a detail is missing.
+
+Apple and Google ask for a policy address: give them `/privacy/en`. For Google's account
+deletion address, give `/privacy/en#delete`. When someone asks by email to be deleted, check
+that they wrote from their account's address, then run in the SQL editor:
+
+```
+select private.delete_account(id) from auth.users where email = '<their email>';
+```
+
+When the app collects, shares or keeps something new, change both texts.
+
 ## Put it on phones
 
 The same code is also an iPhone app and an Android app. GitHub builds both, so no Mac
@@ -215,6 +237,7 @@ service and site addresses from `.github/workflows/emails.yml`.
 | Unfinished sign-ups | 7 days |
 | Requests for help to sign up | 90 days, or when the team closes them |
 | Which emails were sent | 60 days |
+| Supabase's sign-in log | 30 days |
 
 ## Change the look or the words
 
@@ -231,12 +254,12 @@ service and site addresses from `.github/workflows/emails.yml`.
 - [ ] Apply every file of `supabase/migrations` to that project, the newest included, before
   putting the matching version of the app online.
 - [ ] Confirm the university addresses marked "Not confirmed" in `supabase/university-domains.md`. The others were checked on each university's site.
-- [ ] Have a lawyer review the consent texts, then write the privacy policy and the group rules.
+- [ ] Have a lawyer review the consent texts and the privacy policy, then write the group rules.
 - [ ] Replace the invented places in `supabase/seed.sql` with real public ones, in the database only.
 - [ ] Name two people who read reports, and publish a safety address.
 - [ ] Put both sites online (see above), then link the code app of everyone in `admins`.
 - [ ] Set up the emails (see above) and check that a test report reaches the team.
 - [ ] Decide on the Supabase plan. The free one has no automatic backups, and pauses a project after a week with little use.
-- [ ] Publish the privacy policy, and build the app with `--dart-define=PRIVACY_URL=https://.../{lang}`.
+- [ ] Publish the privacy policy (see above).
 - [ ] Phone notifications. An App Store version needs an Apple developer account. The web version can send them
   without one, but on iPhone only from the Home Screen. Until then, reminders go by email only.

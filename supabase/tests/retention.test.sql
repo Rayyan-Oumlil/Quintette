@@ -55,5 +55,12 @@ select delete_my_account();
 select pg_temp.act_as_owner();
 select is_empty($$ select 1 from auth.users where id = pg_temp.uid(2) $$);
 
+-- The sign-in log.
+insert into auth.audit_log_entries (id, instance_id, payload, created_at, ip_address) values
+  (gen_random_uuid(), gen_random_uuid(), '{"n": "old"}', now() - interval '31 days', ''),
+  (gen_random_uuid(), gen_random_uuid(), '{"n": "new"}', now() - interval '29 days', '');
+select private.forget_sign_ins();
+select results_eq($$ select payload ->> 'n' from auth.audit_log_entries $$, array['new'], 'the sign-in log lasts 30 days');
+
 select * from finish();
 rollback;
