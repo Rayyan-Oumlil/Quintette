@@ -1,5 +1,5 @@
 /// The trademark check is still to be done, so the name lives only here and in the native
-/// project files (see README).
+/// project files (see docs/how-it-works.md).
 const appName = 'Quintette';
 
 /// Passed with --dart-define or --dart-define-from-file. Only the public key

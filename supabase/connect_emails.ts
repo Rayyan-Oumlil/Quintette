@@ -1,4 +1,4 @@
-// Connects the real project to the email service, in one run: see "Emails" in the README.
+// Connects the real project to the email service, in one run: see "Emails" in docs/setup.md.
 //   deno run -A supabase/connect_emails.ts check     shows what is set, changes nothing
 //   deno run -A supabase/connect_emails.ts connect   sets everything
 // It never opens sign-ups.

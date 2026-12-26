@@ -1,4 +1,4 @@
-// Connects the real project to Apple's notifications, in one run: see "Notifications" in the README.
+// Connects the real project to Apple's notifications, in one run: see "Notifications" in docs/setup.md.
 //   deno run -A supabase/connect_notifications.ts check     shows what is set, changes nothing
 //   deno run -A supabase/connect_notifications.ts connect   sets everything
 import { askReady, need, openProject, saveInVault, sharedKey } from "./connect_emails.ts";

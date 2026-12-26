@@ -81,7 +81,7 @@ jobs:
         working-directory: .
         run: |
           if [ -z "$TEAM_ID" ] || [ -z "$KEY_ID" ] || [ -z "$ISSUER_ID" ]; then
-            echo "::error::Add the Apple secrets first. See 'Put it on phones' in the README."
+            echo "::error::Add the Apple secrets first. See 'Put it on phones' in docs/setup.md."
             exit 1
           fi
       - uses: actions/checkout@v4

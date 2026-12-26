@@ -1,6 +1,6 @@
-# Campus meetups: spec
+# Quintette: spec
 
-Working title. Status: direction approved by Rayyan on December 25, 2026. Demand is not validated.
+First called Campus meetups. Direction approved by Rayyan on December 25, 2026. The first version is built, and the project is paused until later in 2027. Demand is not validated.
 
 ## Promise
 
@@ -85,7 +85,7 @@ Every screen needs an empty, a loading and an error state where they apply.
 
 ## Stack
 
-Flutter for iPhone and Android, and Supabase in the Canada (Central) region: sign-in, Postgres, realtime chat and a scheduled matching job. Firebase Cloud Messaging sends notifications, and a separate service sends email.
+Flutter for iPhone and Android, and Supabase in the Canada (Central) region: sign-in, Postgres, realtime chat and a scheduled matching job. Notifications go straight to Apple (iPhone only), and a separate service sends email.
 
 - **Why:** already used on RoutIA, so the effort goes into the product.
 - **Tradeoff:** access control lives in Postgres row-level security. One wrong policy could expose private feedback or chats, so every table denies access by default and the policies have their own tests.
@@ -112,6 +112,8 @@ Flutter for iPhone and Android, and Supabase in the Canada (Central) region: sig
 - **A lawyer must review before public launch:** Law 25, PIPEDA, consent text, how long reports are kept, the women-only option, liability and insurance, and French language duties
 
 ## Milestones (2027)
+
+Set before the pause. The first version is already built, so choose new dates for the rest.
 
 | Milestone | Dates |
 |---|---|
