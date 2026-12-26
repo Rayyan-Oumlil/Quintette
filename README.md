@@ -96,7 +96,7 @@ After it, use the addresses Cloudflare shows. If a name was taken, it adds lette
 1. Supabase, **Authentication > URL Configuration**: set the Site URL to the app's address,
    and add the team page's address to the Redirect URLs. Without this, the links in sign-in
    emails still go to `localhost`.
-2. Set `APP_URL` and `TEAM_URL` for the emails (see Emails).
+2. Check `APP_URL` and `TEAM_URL` in `.github/workflows/emails.yml`, then connect the emails (see Emails).
 
 The server's address and public key are in `app/env/live.json`. Both are readable in any
 published app, so they are not secrets. The build stops if the key is not a publishable one.
@@ -147,7 +147,7 @@ flutter analyze
 flutter test
 ```
 
-The wording of the emails has its own test: `deno test supabase/functions`.
+The emails have their own tests: `deno test --allow-read supabase`.
 
 ## How a week works
 
@@ -183,19 +183,24 @@ says how many are waiting.
 People can turn off the first row in the app's settings. Emails never contain a
 name, a place, or what a report says.
 
-To set it up on the real project, use an email service that accepts port 465:
+Sign-in codes are sent by Supabase itself, with the text in
+`supabase/templates/code.html`. Until our own email service is connected, Supabase
+sends its own email instead: English, a link and no code, a few per hour.
 
-```
-supabase secrets set SEND_EMAILS_KEY=<a long random text> SMTP_HOST=... SMTP_PORT=465 SMTP_USER=... SMTP_PASS=... EMAIL_FROM="Quintette <...>" APP_URL=https://... TEAM_URL=https://...
-supabase functions deploy send-emails
-```
+To connect the real project, you need an account at an email service that accepts
+port 465 (Cyberimpact is the one chosen) and a domain that service has verified. Then:
 
-Then, in the SQL editor:
+1. In Supabase, create an [access token](https://supabase.com/dashboard/account/tokens).
+2. In GitHub, under **Settings > Secrets and variables > Actions**, add
+   `SUPABASE_ACCESS_TOKEN`, and the email service's `SMTP_USER` and `SMTP_PASS`.
+3. **Actions > Emails > Run workflow**, choose **connect** and give the address the
+   emails come from. It sets the codes (6 digits, 10 minutes), both kinds of email and
+   the function's secrets. If the email service refuses the password, sign-in emails
+   stay as they were. Run **check** at any time to see what is set.
+4. Delete the token in Supabase and in GitHub: it can change every project of the account.
 
-```
-select vault.create_secret('https://<project>.supabase.co/functions/v1/send-emails', 'send_emails_url');
-select vault.create_secret('<the same random text>', 'send_emails_key');
-```
+It does not open sign-ups. The settings come from `supabase/config.jsonc`, and the
+service and site addresses from `.github/workflows/emails.yml`.
 
 ## What is deleted, and when
 
@@ -217,8 +222,8 @@ select vault.create_secret('<the same random text>', 'send_emails_key');
   The table and everything on it: `app/lib/drawings.dart`.
 - Words: `app/lib/l10n/app_fr.arb` and `app_en.arb`, then `flutter gen-l10n`.
 - The name is Quintette, until its trademark check is done. It is in `app/lib/config.dart`, `app/web/index.html`,
-  `app/web/manifest.json`, `app/ios/Runner/Info.plist` and
-  `app/android/app/src/main/AndroidManifest.xml`.
+  `app/web/manifest.json`, `app/ios/Runner/Info.plist`,
+  `app/android/app/src/main/AndroidManifest.xml` and `.github/workflows/emails.yml`.
 
 ## Before real people use it
 
@@ -231,6 +236,7 @@ select vault.create_secret('<the same random text>', 'send_emails_key');
 - [ ] Name two people who read reports, and publish a safety address.
 - [ ] Put both sites online (see above), then link the code app of everyone in `admins`.
 - [ ] Set up the emails (see above) and check that a test report reaches the team.
+- [ ] Decide on the Supabase plan. The free one has no automatic backups, and pauses a project after a week with little use.
 - [ ] Publish the privacy policy, and build the app with `--dart-define=PRIVACY_URL=https://.../{lang}`.
 - [ ] Phone notifications. An App Store version needs an Apple developer account. The web version can send them
   without one, but on iPhone only from the Home Screen. Until then, reminders go by email only.

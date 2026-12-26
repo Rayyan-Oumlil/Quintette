@@ -1,4 +1,15 @@
-<h2>{{ .Token }}</h2>
-<p>Voici ton code pour te connecter. Il expire dans 10 minutes.</p>
-<p>Here is your sign-in code. It expires in 10 minutes.</p>
-<p>Si tu n’as rien demandé, ignore ce courriel. / If you didn’t ask for it, ignore this email.</p>
+<!DOCTYPE html>
+<html lang="fr">
+<body style="margin:0;padding:32px 20px;background:#fbfaf6;color:#14262b;font:17px/1.5 system-ui,sans-serif">
+<div style="max-width:480px;margin:auto">
+<h1 style="font-size:26px;line-height:1.2;margin:0 0 16px">Ton code <span lang="en" style="color:#51646a;font-weight:400">/ Your code</span></h1>
+<p style="margin:0 0 24px;padding:18px 0;border-radius:16px;background:#0b4f55;color:#ffffff;font-size:36px;line-height:1.2;font-weight:700;letter-spacing:8px;text-indent:8px;text-align:center">{{ .Token }}</p>
+<p style="margin:0 0 16px">Écris-le dans l’app pour te connecter. Il expire dans 10 minutes et ne sert qu’une fois.</p>
+<p style="margin:0 0 24px;font-size:14px;color:#51646a">Ne le donne à personne: l’équipe ne te le demandera jamais. Si tu n’as rien demandé, ignore ce courriel.</p>
+<div lang="en" style="border-top:1px solid #d9d6cc;padding-top:24px">
+<p style="margin:0 0 16px">Enter it in the app to sign in. It expires in 10 minutes and works only once.</p>
+<p style="margin:0;font-size:14px;color:#51646a">Don’t give it to anyone: the team will never ask for it. If you didn’t ask for it, ignore this email.</p>
+</div>
+</div>
+</body>
+</html>

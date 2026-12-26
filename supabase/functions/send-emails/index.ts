@@ -51,6 +51,18 @@ Deno.serve(async (request) => {
     ...(user && { auth: { user, pass: env("SMTP_PASS") } }),
   });
 
+  // Asked by connect_emails.ts: can we sign in to the email service? Nothing is sent.
+  if (new URL(request.url).searchParams.has("check")) {
+    try {
+      await smtp.verify();
+      return Response.json({ ready: true });
+    } catch (error) {
+      return Response.json({ ready: false, error: (error as { code?: string }).code ?? (error as Error).name });
+    } finally {
+      smtp.close();
+    }
+  }
+
   let sent = 0;
   let failed = 0;
   const emails: Email[] = await (await call("claim_emails", { p_limit: 40 })).json();
