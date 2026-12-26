@@ -193,9 +193,12 @@
       }
     }
   },
-  "cityCount": "places prises sur {needed}",
+  "cityCount": "{waiting, plural, =1{place prise} other{places prises}} sur {needed}",
   "@cityCount": {
     "placeholders": {
+      "waiting": {
+        "type": "int"
+      },
       "needed": {
         "type": "int"
       }

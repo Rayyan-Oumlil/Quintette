@@ -377,8 +377,14 @@ class L10nFr extends L10n {
   }
 
   @override
-  String cityCount(int needed) {
-    return 'places prises sur $needed';
+  String cityCount(int waiting, int needed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      waiting,
+      locale: localeName,
+      other: 'places prises',
+      one: 'place prise',
+    );
+    return '$_temp0 sur $needed';
   }
 
   @override

@@ -221,6 +221,12 @@ final situations = <String, (int, String Function(L10n), void Function(FakeBacke
     1, (l) => l.cancelledBody, (b) => b.list = [group(7, GroupStatus.cancelled, SeatStatus.confirmed)]),
   'feedback': (1, (l) => l.howWasIt, (b) => b.list = [group(3, GroupStatus.completed, SeatStatus.attended)]),
   'profile': (2, (l) => l.deleteAccount, (_) {}),
+  'profile, city with a long name': (
+    2,
+    (l) => l.city,
+    (b) => b.person =
+        me(city: City(id: 'pointe-de-leglise', name: 'Pointe-de-l’Église', open: false, waiting: 1, needed: 60))
+  ),
 };
 
 void main() {

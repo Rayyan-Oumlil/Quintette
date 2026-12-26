@@ -307,7 +307,7 @@ class _CityWaiting extends StatelessWidget {
                   spacing: 10,
                   children: [
                     Text('${city.waiting}', style: AppText.display.copyWith(fontSize: 52, height: 0.95)),
-                    Expanded(child: Text(l.cityCount(city.needed), style: AppText.bodyStrong)),
+                    Expanded(child: Text(l.cityCount(city.waiting, city.needed), style: AppText.bodyStrong)),
                   ],
                 ),
               ),

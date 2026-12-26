@@ -763,8 +763,8 @@ abstract class L10n {
   /// No description provided for @cityCount.
   ///
   /// In fr, this message translates to:
-  /// **'places prises sur {needed}'**
-  String cityCount(int needed);
+  /// **'{waiting, plural, =1{place prise} other{places prises}} sur {needed}'**
+  String cityCount(int waiting, int needed);
 
   /// No description provided for @cityNextTitle.
   ///

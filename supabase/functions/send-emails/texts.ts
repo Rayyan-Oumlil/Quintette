@@ -79,6 +79,10 @@ function student(e: Email): Text {
       return en
         ? { subject: "No group this week", lines: ["We couldn’t form a group at the times you picked. You go first next time."], button: "Open the app" }
         : { subject: "Pas de groupe cette semaine", lines: ["On n’a pas pu former de groupe aux moments que tu as choisis. Tu passes en priorité la prochaine fois."], button: "Ouvrir l’app" };
+    case "city_open":
+      return en
+        ? { subject: "Your city is open", lines: ["Groups are starting in your city.", "Next week’s times appear every Thursday. Pick the ones that suit you before Sunday evening."], button: "Open the app" }
+        : { subject: "Ta ville est ouverte", lines: ["Les groupes commencent dans ta ville.", "Les moments de la semaine suivante apparaissent chaque jeudi. Choisis ceux qui te vont avant dimanche soir."], button: "Ouvrir l’app" };
     case "cancelled":
       return en
         ? { subject: "Your meetup is cancelled", lines: [`Too few people could come ${starts}, so this meetup won’t happen. Please don’t go.`, "You go first next time."], button: "Open the app" }
@@ -131,7 +135,7 @@ function team(e: Email): Text | null {
   }
 }
 
-const reminders = new Set(["invited", "answer_soon", "reconfirm", "feedback", "no_group"]);
+const reminders = new Set(["invited", "answer_soon", "reconfirm", "feedback", "no_group", "city_open"]);
 
 export function compose(e: Email, links: Links): { subject: string; text: string; html: string } {
   const forTeam = team(e);

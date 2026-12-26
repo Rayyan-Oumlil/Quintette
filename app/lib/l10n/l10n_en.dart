@@ -374,7 +374,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String cityCount(int needed) {
+  String cityCount(int waiting, int needed) {
     return 'of $needed seats taken';
   }
 

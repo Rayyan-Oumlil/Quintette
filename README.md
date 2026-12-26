@@ -185,6 +185,16 @@ come from `slot_templates`.
 6. After the meetup: private feedback. Two people only learn that they want to
    meet again if both said so.
 
+Only Montréal is open. To open another city, first check real places there on the
+team's page, then run this in the Supabase SQL editor (Thursday is 4, Saturday 6). Everyone
+on its waitlist gets an email.
+
+```sql
+insert into slot_templates (city_id, isodow, starts, ends) values
+  ('quebec', 4, '17:30', '19:30'), ('quebec', 6, '14:00', '16:00');
+update cities set status = 'open' where id = 'quebec';
+```
+
 The app reads only chat messages directly. Everything else goes through
 functions in `supabase/migrations/20261225080300_app_api.sql`, which check who is
 asking.

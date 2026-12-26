@@ -242,7 +242,7 @@ void main() {
     await r.launch();
     await r.signUp(email: 'sam@dal.ca');
     r.sees(fr.cityTitle('Halifax'));
-    r.sees(fr.cityCount(60));
+    r.sees(fr.cityCount(23, 60));
   });
 
   testWidgets('someone in a city that is not open can move to one that is', (tester) async {

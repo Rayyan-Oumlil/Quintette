@@ -29,7 +29,7 @@ Deno.test("times are the city's, in the person's language", () => {
 });
 
 Deno.test("every kind has words in both languages", () => {
-  for (const kind of ["invited", "answer_soon", "reconfirm", "feedback", "no_group", "cancelled", "suspended", "paused", "unused", "reply", "report", "report_late", "approve", "approve_late"]) {
+  for (const kind of ["invited", "answer_soon", "reconfirm", "feedback", "no_group", "city_open", "cancelled", "suspended", "paused", "unused", "reply", "report", "report_late", "approve", "approve_late"]) {
     for (const locale of ["fr", "en"]) {
       const { subject, text, html } = compose(email({ kind, locale, amount: 2 }), links);
       if (!subject || /undefined|null|NaN/.test(subject + text + html)) throw new Error(`${kind} ${locale}: ${text}`);

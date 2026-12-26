@@ -49,5 +49,20 @@ delete from availabilities;
 insert into availabilities (profile_id, slot_id) select pg_temp.uid(n), slot from t, generate_series(1, 2) n;
 select results_eq($$ select profile_id from availabilities $$, $$ values (pg_temp.uid(2)) $$, 'no time in another city');
 
+-- People who wait hear when their city opens, once.
+create temp view told as select user_id from private.unsent_emails() where kind = 'city_open';
+update cities set opens_at_count = 50 where id = 'sherbrooke';
+select is_empty('select * from told', 'nothing while it is closed');
+update cities set status = 'open' where id = 'sherbrooke';
+update profiles set created_at = now() - interval '1 day';
+select results_eq('select * from told', $$ values (pg_temp.uid(1)) $$, 'only the people of that city');
+update profiles set on_break = true where id = pg_temp.uid(1);
+select is_empty('select * from told', 'not during a break');
+update profiles set on_break = false, created_at = now() where id = pg_temp.uid(1);
+select is_empty('select * from told', 'not someone who joined once it was open');
+update profiles set created_at = now() - interval '1 day' where id = pg_temp.uid(1);
+select count(public.email_sent((e ->> 'id')::uuid) is null) from jsonb_array_elements(public.claim_emails(100)) e;
+select is_empty('select * from told', 'once');
+
 select * from finish();
 rollback;

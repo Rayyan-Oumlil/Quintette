@@ -1144,9 +1144,17 @@ class LinkRow extends StatelessWidget {
               children: [
                 if (icon != null) Icon(icon, size: 22, color: danger ? c.error : c.icon),
                 Expanded(
-                  child: Text(label,
-                      style: AppText.bodyStrong.copyWith(fontSize: 16, color: danger ? c.error : null))),
-                if (value.isNotEmpty) Text(value, style: AppText.support.copyWith(color: c.textSecondary)),
+                  // The value goes under the label when both do not fit on one line.
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 14,
+                    children: [
+                      Text(label, style: AppText.bodyStrong.copyWith(fontSize: 16, color: danger ? c.error : null)),
+                      if (value.isNotEmpty) Text(value, style: AppText.support.copyWith(color: c.textSecondary)),
+                    ],
+                  ),
+                ),
                 Icon(Icons.chevron_right_rounded, size: 22, color: c.textSecondary),
               ],
             ),
