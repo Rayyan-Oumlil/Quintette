@@ -97,6 +97,12 @@ class SupabaseBackend extends Backend {
   Future<void> setEmailReminders(bool on) => _call('set_email_reminders', {'p_on': on});
 
   @override
+  Future<List<CityChoice>> getCities() => _list('get_cities', CityChoice.fromJson);
+
+  @override
+  Future<void> setCity(String cityId) => _call('set_city', {'p_city': cityId});
+
+  @override
   Future<List<Slot>> getWeek() => _list('get_week', Slot.fromJson);
 
   @override

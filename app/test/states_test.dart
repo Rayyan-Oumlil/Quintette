@@ -70,6 +70,13 @@ class FakeBackend extends Backend {
   @override
   Future<List<Person>> getBlocked() async => [Person(id: 'x', firstName: _longName)];
   @override
+  Future<List<CityChoice>> getCities() async => [
+        CityChoice(id: 'montreal', name: 'Montréal', open: true),
+        CityChoice(id: 'rouyn-noranda', name: 'Rouyn-Noranda', open: false),
+      ];
+  @override
+  Future<void> setCity(String cityId) async => throw BackendException('city_busy');
+  @override
   Future<void> contestNoShow(String groupId) async => calls.add('contest $groupId');
   @override
   Future<void> block(String personId) async => calls.add('block $personId');
@@ -95,7 +102,7 @@ Me me({bool onBreak = false, bool suspended = false, DateTime? pausedUntil, City
       suspended: suspended,
       pausedUntil: pausedUntil,
       university: 'Université Sainte-Anne',
-      city: city ?? City(name: 'Montréal', open: true, waiting: 0, needed: 60),
+      city: city ?? City(id: 'montreal', name: 'Montréal', open: true, waiting: 0, needed: 60),
     );
 
 /// Days are in January 2027, on Montréal's clock.
@@ -176,7 +183,7 @@ final situations = <String, (int, String Function(L10n), void Function(FakeBacke
   'city not open': (
     0,
     (l) => l.cityTitle('Trois-Rivières'),
-    (b) => b.person = me(city: City(name: 'Trois-Rivières', open: false, waiting: 59, needed: 60))
+    (b) => b.person = me(city: City(id: 'trois-rivieres', name: 'Trois-Rivières', open: false, waiting: 59, needed: 60))
   ),
   'no group yet': (1, (l) => l.notYetTitle, (_) {}),
   'no group found': (
@@ -387,6 +394,13 @@ void main() {
     expect(find.text(l.markedAbsent), findsOneWidget);
     await tap(tester, l.contest);
     expect(backend.calls, ['contest g3']);
+  });
+
+  testWidgets('a person waiting for their groups cannot change city yet', (tester) async {
+    final l = await launch(tester, FakeBackend(), tab: 2, size: const Size(320, 568), scale: 2);
+    await tap(tester, l.city);
+    await tap(tester, 'Rouyn-Noranda');
+    expect(find.text(l.cityBusy), findsOneWidget);
   });
 
   testWidgets('signing out works without a connection', (tester) async {

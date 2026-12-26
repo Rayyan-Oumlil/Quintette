@@ -46,7 +46,7 @@
   "consentAge": "J’ai 18 ans ou plus.",
   "consentStudent": "J’étudie à l’université en ce moment.",
   "consentTerms": "J’accepte les conditions et les règles des groupes.",
-  "consentMatching": "J’accepte que mon courriel universitaire, mon prénom, mes langues, mes intérêts et mes disponibilités servent à former des groupes et à organiser les sorties. Mon groupe voit mon prénom, mon université et mes langues.",
+  "consentMatching": "J’accepte que mon courriel universitaire, mon prénom, mes langues, mes intérêts, ma ville et mes disponibilités servent à former des groupes et à organiser les sorties. Mon groupe voit mon prénom, mon université et mes langues.",
   "consentDelete": "Tu peux supprimer ton compte et tes données quand tu veux.",
   "sendCode": "Envoyer le code",
   "codeTitle": "Entre ton code",
@@ -203,6 +203,14 @@
   },
   "cityNextTitle": "Et après?",
   "cityNextBody": "On choisit des lieux publics avec quelqu’un de la ville, puis on t’écrit.",
+  "city": "Ville",
+  "cityHelp": "Tu vois les sorties de cette ville. Changer de ville retire les moments que tu as choisis.",
+  "citySearch": "Chercher une ville",
+  "cityNotFound": "Aucune ville avec ce nom.",
+  "cityOpen": "Les groupes sont ouverts.",
+  "cityWaitlist": "Liste d’attente.",
+  "changeCity": "Changer de ville",
+  "cityBusy": "Tes groupes se préparent. Tu pourras changer de ville après ta sortie.",
   "tableTitle": "La table de {day}",
   "@tableTitle": {
     "placeholders": {

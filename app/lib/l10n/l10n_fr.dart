@@ -128,7 +128,7 @@ class L10nFr extends L10n {
 
   @override
   String get consentMatching =>
-      'J’accepte que mon courriel universitaire, mon prénom, mes langues, mes intérêts et mes disponibilités servent à former des groupes et à organiser les sorties. Mon groupe voit mon prénom, mon université et mes langues.';
+      'J’accepte que mon courriel universitaire, mon prénom, mes langues, mes intérêts, ma ville et mes disponibilités servent à former des groupes et à organiser les sorties. Mon groupe voit mon prénom, mon université et mes langues.';
 
   @override
   String get consentDelete =>
@@ -387,6 +387,32 @@ class L10nFr extends L10n {
   @override
   String get cityNextBody =>
       'On choisit des lieux publics avec quelqu’un de la ville, puis on t’écrit.';
+
+  @override
+  String get city => 'Ville';
+
+  @override
+  String get cityHelp =>
+      'Tu vois les sorties de cette ville. Changer de ville retire les moments que tu as choisis.';
+
+  @override
+  String get citySearch => 'Chercher une ville';
+
+  @override
+  String get cityNotFound => 'Aucune ville avec ce nom.';
+
+  @override
+  String get cityOpen => 'Les groupes sont ouverts.';
+
+  @override
+  String get cityWaitlist => 'Liste d’attente.';
+
+  @override
+  String get changeCity => 'Changer de ville';
+
+  @override
+  String get cityBusy =>
+      'Tes groupes se préparent. Tu pourras changer de ville après ta sortie.';
 
   @override
   String tableTitle(String day) {

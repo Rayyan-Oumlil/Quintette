@@ -47,6 +47,8 @@ class SettingsScreen extends StatelessWidget {
         ),
         RowsCard(
           children: [
+            LinkRow(l.city,
+                icon: Icons.place_outlined, value: me.city.name, onTap: () => open(context, const CityScreen())),
             LinkRow(l.appLanguage,
                 icon: Icons.language_rounded,
                 value: l.localeName == 'fr' ? 'Français' : 'English',
@@ -72,6 +74,66 @@ class SettingsScreen extends StatelessWidget {
                 danger: true,
                 onTap: () => open(context, const DeleteAccountScreen())),
           ],
+        ),
+      ],
+    );
+  }
+}
+
+class CityScreen extends StatefulWidget {
+  const CityScreen({super.key});
+
+  @override
+  State<CityScreen> createState() => _CityScreenState();
+}
+
+class _CityScreenState extends State<CityScreen> with Acting {
+  final _search = TextEditingController();
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  Future<void> _choose(String id) async {
+    final state = AppScope.read(context);
+    if (id != state.me!.city.id) {
+      if (!await act(() => state.backend.setCity(id))) {
+        // The chosen city can be far down the list, away from an error at the top.
+        if (mounted) toast(context, L10n.of(context).error(errorCode!));
+        return;
+      }
+      await state.refresh();
+    }
+    if (mounted) Navigator.pop(context);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L10n.of(context);
+    final current = AppScope.of(context).me!.city.id;
+    final search = withoutAccents(_search.text.trim());
+    return ScreenFrame(
+      back: true,
+      children: [
+        ScreenTitle(l.city),
+        SupportText(l.cityHelp),
+        LabeledField(label: l.citySearch, controller: _search, onChanged: (_) => setState(() {})),
+        _Loaded<CityChoice>(
+          load: (backend) => backend.getCities(),
+          builder: (context, cities, _) {
+            final found = [for (final c in cities) if (withoutAccents(c.name).contains(search)) c];
+            return [
+              if (found.isEmpty) Text(l.cityNotFound),
+              for (final c in found)
+                RadioCard(
+                  title: c.name,
+                  body: c.open ? l.cityOpen : l.cityWaitlist,
+                  chosen: c.id == current,
+                  onTap: () => _choose(c.id)),
+            ];
+          },
         ),
       ],
     );

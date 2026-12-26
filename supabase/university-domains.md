@@ -123,8 +123,7 @@ address. Check with a student or the university before opening the city.
 - Not checked: other small private universities, such as Ambrose, Burman, Booth, Canadian Mennonite, Crandall, Kingswood, Providence, Redeemer, St. Mary's (Calgary), St. Stephen's, Tyndale, Fredericton and Niagara Falls.
 - Colleges and CEGEPs are left out on purpose: the app is for university students.
 
-## One city per university
+## Cities
 
-A university belongs to one city. INRS, ENAP and TÉLUQ are in Montréal, because their
-Montréal students could not join a group otherwise. Students at a campus elsewhere, such
-as Sherbrooke's in Longueuil, get the city of the main campus.
+A person starts in the city of their university and can change it in the app, for example
+at Sherbrooke's campus in Longueuil. INRS, ENAP and TÉLUQ start in Montréal.

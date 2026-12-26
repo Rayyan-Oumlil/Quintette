@@ -12,15 +12,33 @@ class CityTime {
 List<String> _strings(Object? value) => (value as List? ?? const []).cast<String>();
 
 class City {
-  City({required this.name, required this.open, required this.waiting, required this.needed});
+  City({required this.id, required this.name, required this.open, required this.waiting, required this.needed});
 
   City.fromJson(Map<String, dynamic> json)
-      : this(name: json['name'], open: json['open'], waiting: json['waiting'], needed: json['needed']);
+      : this(
+          id: json['id'],
+          name: json['name'],
+          open: json['open'],
+          waiting: json['waiting'],
+          needed: json['needed'],
+        );
 
+  final String id;
   final String name;
   final bool open;
   final int waiting;
   final int needed;
+}
+
+/// A city the person can move to.
+class CityChoice {
+  CityChoice({required this.id, required this.name, required this.open});
+
+  CityChoice.fromJson(Map<String, dynamic> json) : this(id: json['id'], name: json['name'], open: json['open']);
+
+  final String id;
+  final String name;
+  final bool open;
 }
 
 class Me {

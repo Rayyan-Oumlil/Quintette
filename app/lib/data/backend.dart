@@ -36,6 +36,10 @@ abstract class Backend {
   Future<void> setLocale(String locale);
   Future<void> setEmailReminders(bool on);
 
+  /// Open cities first.
+  Future<List<CityChoice>> getCities();
+  Future<void> setCity(String cityId);
+
   Future<List<Slot>> getWeek();
   Future<void> saveChoices(Set<String> slotIds, Set<String> activities);
 

@@ -126,7 +126,7 @@ class L10nEn extends L10n {
 
   @override
   String get consentMatching =>
-      'I agree that my university email, first name, languages, interests and free times are used to form groups and organize meetups. My group sees my first name, university and languages.';
+      'I agree that my university email, first name, languages, interests, city and free times are used to form groups and organize meetups. My group sees my first name, university and languages.';
 
   @override
   String get consentDelete =>
@@ -384,6 +384,32 @@ class L10nEn extends L10n {
   @override
   String get cityNextBody =>
       'We pick public places with someone from the city, then we write to you.';
+
+  @override
+  String get city => 'City';
+
+  @override
+  String get cityHelp =>
+      'You see the meetups in this city. Changing city removes the times you picked.';
+
+  @override
+  String get citySearch => 'Search for a city';
+
+  @override
+  String get cityNotFound => 'No city with that name.';
+
+  @override
+  String get cityOpen => 'Groups are open.';
+
+  @override
+  String get cityWaitlist => 'Waitlist.';
+
+  @override
+  String get changeCity => 'Change city';
+
+  @override
+  String get cityBusy =>
+      'Your groups are being arranged. You can change city after your meetup.';
 
   @override
   String tableTitle(String day) {

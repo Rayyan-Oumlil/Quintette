@@ -313,7 +313,7 @@ abstract class L10n {
   /// No description provided for @consentMatching.
   ///
   /// In fr, this message translates to:
-  /// **'J’accepte que mon courriel universitaire, mon prénom, mes langues, mes intérêts et mes disponibilités servent à former des groupes et à organiser les sorties. Mon groupe voit mon prénom, mon université et mes langues.'**
+  /// **'J’accepte que mon courriel universitaire, mon prénom, mes langues, mes intérêts, ma ville et mes disponibilités servent à former des groupes et à organiser les sorties. Mon groupe voit mon prénom, mon université et mes langues.'**
   String get consentMatching;
 
   /// No description provided for @consentDelete.
@@ -777,6 +777,54 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'On choisit des lieux publics avec quelqu’un de la ville, puis on t’écrit.'**
   String get cityNextBody;
+
+  /// No description provided for @city.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville'**
+  String get city;
+
+  /// No description provided for @cityHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu vois les sorties de cette ville. Changer de ville retire les moments que tu as choisis.'**
+  String get cityHelp;
+
+  /// No description provided for @citySearch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chercher une ville'**
+  String get citySearch;
+
+  /// No description provided for @cityNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune ville avec ce nom.'**
+  String get cityNotFound;
+
+  /// No description provided for @cityOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les groupes sont ouverts.'**
+  String get cityOpen;
+
+  /// No description provided for @cityWaitlist.
+  ///
+  /// In fr, this message translates to:
+  /// **'Liste d’attente.'**
+  String get cityWaitlist;
+
+  /// No description provided for @changeCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer de ville'**
+  String get changeCity;
+
+  /// No description provided for @cityBusy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes groupes se préparent. Tu pourras changer de ville après ta sortie.'**
+  String get cityBusy;
 
   /// No description provided for @tableTitle.
   ///

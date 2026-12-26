@@ -107,9 +107,7 @@ class DemoBackend extends Backend {
       onBreak: _me?.onBreak ?? false,
       emailReminders: _me?.emailReminders ?? true,
       university: waitlisted ? 'Dalhousie' : 'UQAM',
-      city: waitlisted
-          ? City(name: 'Halifax', open: false, waiting: 23, needed: 60)
-          : City(name: 'Montréal', open: true, waiting: 0, needed: 60),
+      city: _me?.city ?? _city(waitlisted ? 'halifax' : 'montreal'),
     );
   }
 
@@ -125,7 +123,32 @@ class DemoBackend extends Backend {
     _me = _changed(emailReminders: on);
   }
 
-  Me _changed({bool? onBreak, bool? emailReminders}) {
+  static final _cities = [
+    CityChoice(id: 'montreal', name: 'Montréal', open: true),
+    CityChoice(id: 'halifax', name: 'Halifax', open: false),
+    CityChoice(id: 'quebec', name: 'Québec', open: false),
+    CityChoice(id: 'sherbrooke', name: 'Sherbrooke', open: false),
+  ];
+
+  static City _city(String id) {
+    final city = _cities.firstWhere((c) => c.id == id);
+    return City(id: id, name: city.name, open: city.open, waiting: city.open ? 0 : 23, needed: 60);
+  }
+
+  @override
+  Future<List<CityChoice>> getCities() async {
+    await _step();
+    return _cities;
+  }
+
+  @override
+  Future<void> setCity(String cityId) async {
+    await _step();
+    _me = _changed(city: _city(cityId));
+    _choices.clear();
+  }
+
+  Me _changed({bool? onBreak, bool? emailReminders, City? city}) {
     final me = _me!;
     return Me(
       id: me.id,
@@ -136,7 +159,7 @@ class DemoBackend extends Backend {
       onBreak: onBreak ?? me.onBreak,
       emailReminders: emailReminders ?? me.emailReminders,
       university: me.university,
-      city: me.city,
+      city: city ?? me.city,
     );
   }
 

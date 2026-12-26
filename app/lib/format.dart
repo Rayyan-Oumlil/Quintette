@@ -99,6 +99,7 @@ extension Words on L10n {
         'slow_down' => slowDown,
         'email_limit' => emailLimit,
         'paused' => pausedNow,
+        'city_busy' => cityBusy,
         'too_late' || 'slot_closed' || 'group_closed' || 'chat_closed' || 'no_feedback' => tooLate,
         _ => somethingWrong,
       };
@@ -109,3 +110,9 @@ const interestCodes = ['coffee', 'study_food', 'board_games', 'sports', 'city'];
 const activityCodes = ['coffee', 'board_games', 'study_food', 'walk'];
 const reasonCodes = [
   'harassment', 'dating_pressure', 'hate', 'threat', 'unsafe', 'fake_account', 'under_18', 'other'];
+
+/// For searching: "montreal" finds "Montréal".
+String withoutAccents(String text) {
+  const plain = {'à': 'a', 'â': 'a', 'é': 'e', 'è': 'e', 'ê': 'e', 'ë': 'e', 'î': 'i', 'ï': 'i', 'ô': 'o', 'ù': 'u', 'û': 'u', 'ç': 'c', '’': "'"};
+  return text.toLowerCase().split('').map((c) => plain[c] ?? c).join();
+}

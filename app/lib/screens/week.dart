@@ -7,6 +7,7 @@ import '../format.dart';
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import 'settings.dart';
 
 class WeekScreen extends StatefulWidget {
   const WeekScreen({super.key, required this.openGroup});
@@ -314,6 +315,7 @@ class _CityWaiting extends StatelessWidget {
           ),
         ),
         Notice(title: l.cityNextTitle, body: l.cityNextBody),
+        AppButton(l.changeCity, kind: ButtonKind.secondary, onPressed: () => open(context, const CityScreen())),
       ],
     );
   }

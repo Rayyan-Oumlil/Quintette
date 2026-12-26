@@ -245,6 +245,20 @@ void main() {
     r.sees(fr.cityCount(60));
   });
 
+  testWidgets('someone in a city that is not open can move to one that is', (tester) async {
+    final r = Robot(tester, fr);
+    await r.launch();
+    await r.signUp(email: 'sam@dal.ca');
+    await r.tap(fr.changeCity);
+    await tester.enterText(find.byType(TextField), 'montreal');
+    await tester.pumpAndSettle();
+    r.doesNotSee('Sherbrooke');
+    await r.tap('Montréal');
+    r.sees(fr.weekTitle);
+    expect(r.state.me!.city.id, 'montreal');
+    expect(r.state.me!.university, 'Dalhousie');
+  });
+
   testWidgets('a failed answer keeps the invitation and can be retried', (tester) async {
     final r = Robot(tester, fr);
     await r.launch();
