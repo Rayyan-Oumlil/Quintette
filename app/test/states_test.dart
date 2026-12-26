@@ -40,6 +40,11 @@ class FakeBackend extends Backend {
   bool get signedIn => true;
   @override
   Stream<void> get signedOut => const Stream.empty();
+
+  final linkOpened = StreamController<void>.broadcast();
+
+  @override
+  Stream<void> get sessionStarted => linkOpened.stream;
   @override
   Future<void> setLocale(String locale) async {}
   @override
@@ -401,6 +406,16 @@ void main() {
     await tap(tester, l.city);
     await tap(tester, 'Rouyn-Noranda');
     expect(find.text(l.cityBusy), findsOneWidget);
+  });
+
+  testWidgets('the link in a sign-in email opens the app signed in', (tester) async {
+    final backend = FakeBackend();
+    final l = await launch(tester, backend, tab: 2);
+    await tap(tester, l.signOut);
+    expect(find.text(l.welcomeTitle), findsOneWidget);
+    backend.linkOpened.add(null);
+    await tester.pumpAndSettle();
+    expect(find.text(l.welcomeTitle), findsNothing);
   });
 
   testWidgets('signing out works without a connection', (tester) async {

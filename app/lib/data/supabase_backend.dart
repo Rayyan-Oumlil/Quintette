@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../config.dart';
@@ -48,8 +49,14 @@ class SupabaseBackend extends Backend {
   bool get signedIn => _client.auth.currentSession != null;
 
   @override
-  Stream<void> get signedOut =>
-      _client.auth.onAuthStateChange.where((s) => s.event == AuthChangeEvent.signedOut).map((_) {});
+  Stream<void> get signedOut => _authEvents(AuthChangeEvent.signedOut);
+
+  @override
+  Stream<void> get sessionStarted => _authEvents(AuthChangeEvent.signedIn);
+
+  /// Links that failed arrive as errors. The person can then ask for a new one.
+  Stream<void> _authEvents(AuthChangeEvent event) =>
+      _client.auth.onAuthStateChange.handleError((_) {}).where((s) => s.event == event).map((_) {});
 
   @override
   Future<bool> isUniversityEmail(String email) async =>
@@ -57,7 +64,12 @@ class SupabaseBackend extends Backend {
 
   @override
   Future<void> sendCode(String email, {required bool newAccount}) =>
-      guardBackend(() => _client.auth.signInWithOtp(email: email, shouldCreateUser: newAccount));
+      guardBackend(() => _client.auth.signInWithOtp(
+            email: email,
+            shouldCreateUser: newAccount,
+            // On the web, the link returns to the site address set in Supabase.
+            emailRedirectTo: kIsWeb ? null : appLink,
+          ));
 
   @override
   Future<void> verifyCode(String email, String code) =>

@@ -21,6 +21,9 @@ abstract class Backend {
   /// Fires when the session ends without the person asking.
   Stream<void> get signedOut;
 
+  /// Fires when a session starts, also when the link in a sign-in email opened the app.
+  Stream<void> get sessionStarted;
+
   DateTime now() => DateTime.now();
 
   Future<bool> isUniversityEmail(String email);

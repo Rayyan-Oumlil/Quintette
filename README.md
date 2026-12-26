@@ -39,8 +39,8 @@ at http://127.0.0.1:54324. Only the
 publishable key goes in the app. Never put the secret key in the app or in this
 repository.
 
-An iPhone build needs a Mac or a cloud build service. From Windows, the web
-version opens in the iPhone's browser.
+An iPhone build needs a Mac, which GitHub lends us (see Put it on phones). From
+Windows, the web version opens in the iPhone's browser.
 
 ## The team's page
 
@@ -107,6 +107,36 @@ to stay away from both sites: remove `X-Robots-Tag` for the app when it opens.
 
 On an iPhone, the web app can be added to the Home Screen. A sign-in link from an email
 opens in Safari, not in that Home Screen app, so signing in there needs the six-digit code.
+
+## Put it on phones
+
+The same code is also an iPhone app and an Android app. GitHub builds both, so no Mac
+is needed. Nothing is sent on its own: someone starts it in **Actions > Phone apps > Run
+workflow**, and chooses the real server (`live`) or invented people (`demo`).
+
+**iPhone**, through Apple's TestFlight app. Before the first time:
+
+1. Join the [Apple Developer Program](https://developer.apple.com/programs/enroll/)
+   (US$99 a year).
+2. In [Identifiers](https://developer.apple.com/account/resources/identifiers/list),
+   register the app ID `ca.campusmeetups.campusMeetups`. In
+   [App Store Connect](https://appstoreconnect.apple.com/apps), create a new iOS app with it.
+3. In App Store Connect, **Users and Access > Integrations**, create a team key with the
+   Admin role. Its file downloads only once.
+4. In GitHub, add the secrets `APPSTORE_KEY` (all the text of that file),
+   `APPSTORE_KEY_ID`, `APPSTORE_ISSUER_ID` and `APPLE_TEAM_ID`. Never put the file in this
+   repository.
+
+**Android**: **Android file only** makes an `.apk` that opens on any Android phone. It is
+signed with a throwaway key, so each new file replaces the old app instead of updating it.
+Google Play needs a developer account (US$25 once) and a permanent signing key, not set up yet.
+
+The app IDs can't change after the first upload to a store. The version people see is in
+`app/pubspec.yaml`.
+
+The link in a sign-in email opens the phone app if `ca.campusmeetups://login` is in
+Supabase's Redirect URLs (**Authentication > URL Configuration**). Otherwise it opens the
+website. Open it on the phone that asked for it.
 
 ## Test it
 

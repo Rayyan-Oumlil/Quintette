@@ -1,0 +1,118 @@
+name: Phone apps
+
+# Checks that the iPhone and Android apps still build when their files change.
+# To send the iPhone app to TestFlight: Actions > Phone apps > Run workflow.
+# Mac minutes use up the free GitHub minutes about ten times faster than the others.
+on:
+  pull_request:
+    paths: [app/ios/**, app/android/**, app/pubspec.*, .github/workflows/phone.yml]
+  workflow_dispatch:
+    inputs:
+      send:
+        description: What to make
+        type: choice
+        options: [iPhone app to TestFlight, Android file only]
+      server:
+        description: live uses the real server, demo has invented people
+        type: choice
+        options: [live, demo]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phone-${{ github.ref }}
+  # An upload to Apple must not be cut short.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  SETTINGS: env/${{ inputs.server || 'live' }}.json
+
+defaults:
+  run:
+    working-directory: app
+
+jobs:
+  android:
+    if: github.event_name == 'pull_request' || inputs.send == 'Android file only'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.4
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter build apk --release --build-number=${{ github.run_number }} --dart-define-from-file="$SETTINGS"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quintette-android
+          path: app/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 7
+
+  iphone:
+    if: github.event_name == 'pull_request'
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.4
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter build ios --release --no-codesign --dart-define-from-file="$SETTINGS"
+
+  testflight:
+    if: github.event_name == 'workflow_dispatch' && inputs.send == 'iPhone app to TestFlight' && github.ref == 'refs/heads/main'
+    runs-on: macos-26
+    timeout-minutes: 40
+    env:
+      TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+      ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
+    steps:
+      - name: Check that the Apple secrets are set
+        working-directory: .
+        run: |
+          if [ -z "$TEAM_ID" ] || [ -z "$KEY_ID" ] || [ -z "$ISSUER_ID" ]; then
+            echo "::error::Add the Apple secrets first. See 'Put it on phones' in the README."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.4
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter test
+      - run: flutter build ios --release --no-codesign --config-only --build-number=${{ github.run_number }} --dart-define-from-file="$SETTINGS"
+      # Signed only in the next step: signing here would need a registered iPhone.
+      - name: Build
+        run: >
+          xcodebuild archive -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release
+          -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Quintette.xcarchive"
+          CODE_SIGNING_ALLOWED=NO
+      - name: Sign and send to Apple
+        env:
+          APPSTORE_KEY: ${{ secrets.APPSTORE_KEY }}
+        run: |
+          key="$RUNNER_TEMP/AuthKey.p8"
+          trap 'rm -f "$key"' EXIT
+          (umask 077; printf '%s\n' "$APPSTORE_KEY" > "$key")
+          options="$RUNNER_TEMP/export.plist"
+          plutil -create xml1 "$options"
+          plutil -insert method -string app-store-connect "$options"
+          plutil -insert destination -string upload "$options"
+          plutil -insert signingStyle -string automatic "$options"
+          plutil -insert manageAppVersionAndBuildNumber -bool NO "$options"
+          plutil -insert teamID -string "$TEAM_ID" "$options"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Quintette.xcarchive" \
+            -exportOptionsPlist "$options" -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates -authenticationKeyPath "$key" \
+            -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID"

@@ -17,11 +17,16 @@ class AppState extends ChangeNotifier {
     if (saved != null) locale = Locale(saved);
     themeMode = _prefs.getString('theme') == 'light' ? ThemeMode.light : ThemeMode.dark;
     _signedOut = backend.signedOut.listen((_) => _reset());
+    _sessionStarted = backend.sessionStarted.listen((_) {
+      if (stage == Stage.signedOut) start();
+    });
   }
 
   final Backend backend;
   final SharedPreferences _prefs;
   late final StreamSubscription<void> _signedOut;
+  late final StreamSubscription<void> _sessionStarted;
+  Future<void>? _starting;
 
   /// Null follows the phone's language.
   Locale? locale;
@@ -40,6 +45,7 @@ class AppState extends ChangeNotifier {
   @override
   void dispose() {
     _signedOut.cancel();
+    _sessionStarted.cancel();
     super.dispose();
   }
 
@@ -62,7 +68,10 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> start() async {
+  /// Typing the code and the new session both call this, so it runs once for the two.
+  Future<void> start() => _starting ??= _start().whenComplete(() => _starting = null);
+
+  Future<void> _start() async {
     if (!backend.signedIn) {
       _reset();
       return;

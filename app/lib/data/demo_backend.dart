@@ -63,6 +63,9 @@ class DemoBackend extends Backend {
   Stream<void> get signedOut => const Stream.empty();
 
   @override
+  Stream<void> get sessionStarted => const Stream.empty();
+
+  @override
   Future<bool> isUniversityEmail(String email) async {
     await _step();
     final domain = email.split('@').last.toLowerCase();
