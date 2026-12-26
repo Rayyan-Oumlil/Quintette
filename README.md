@@ -115,8 +115,8 @@ what is missing marked: `dart run tool/privacy_page.dart`, in `app/`.
 
 To publish it:
 
-1. Fill in `app/privacy/details.json`: who runs Quintette, the address that answers privacy
-   and safety questions, and the date the policy takes effect (`2027-01-31`).
+1. In `app/privacy/details.json`, check who runs Quintette and the address that answers privacy
+   and safety questions, and set the date the policy takes effect (`2027-01-31`).
 2. Add `"PRIVACY_URL": "https://quintette.pages.dev/privacy/{lang}"` to `app/env/live.json`.
 3. Publish the `app` site, and make new phone builds. The build stops if a detail is missing.
 
