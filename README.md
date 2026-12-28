@@ -7,6 +7,24 @@ only, and no dating. It starts in Montréal.
 **Status (December 2026):** built and paused, to be picked up again later in 2027. No
 students have joined, and sign-ups are closed.
 
+## See it
+
+The demo, with invented people, shown here in French: sign-up, the week, the group and
+the chat.
+
+<p align="center">
+  <img src="docs/media/demo.gif" width="320" alt="Walkthrough of the app: signing up, choosing a time, meeting the group and writing in its chat">
+  <br>
+  <a href="docs/media/demo.mp4">Watch it as a video (MP4)</a>
+</p>
+
+<p align="center">
+  <img src="docs/media/welcome.png" width="200" alt="Welcome screen">
+  <img src="docs/media/week.png" width="200" alt="Choosing a time and an activity for the week">
+  <img src="docs/media/invitation.png" width="200" alt="Invitation to a table with the group">
+  <img src="docs/media/chat.png" width="200" alt="The group chat">
+</p>
+
 | Where | What |
 | --- | --- |
 | `app/` | The Flutter app for iPhone, Android and the web, and the team's page |
