@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -37,6 +38,8 @@ class WelcomeScreen extends StatelessWidget {
                   left: (screen.width - table) / 2,
                   child: TableArt(
                     size: table,
+                    // On the web, web/index.html draws this table while the app downloads.
+                    still: kIsWeb,
                     taken: const [0, 60, 120, 240, 300],
                     mine: const [180],
                     things: [

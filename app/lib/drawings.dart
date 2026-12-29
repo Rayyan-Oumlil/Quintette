@@ -48,6 +48,7 @@ class TableArt extends StatelessWidget {
     this.lamp = 1,
     this.day,
     this.seats = const [],
+    this.still = false,
   });
 
   final double size;
@@ -65,9 +66,12 @@ class TableArt extends StatelessWidget {
   /// Name cards, by angle, drawn over the table.
   final List<(double, Widget)> seats;
 
+  /// Without the opening, when the same table is already on the screen.
+  final bool still;
+
   @override
   Widget build(BuildContext context) {
-    final still = MediaQuery.disableAnimationsOf(context);
+    final still = this.still || MediaQuery.disableAnimationsOf(context);
     final isDay = day ?? Theme.of(context).brightness == Brightness.light;
     return SizedBox.square(
       dimension: size,

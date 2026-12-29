@@ -49,6 +49,7 @@ Future<void> main(List<String> args) async {
   await _addFallbackFonts(out);
   _nameEngineFolder(out);
   _preloadFonts(out);
+  if (site == 'team') _dropWelcome(out);
   if (hasPolicy) writePrivacyPages('$out/privacy', details);
   File('$out/_headers').writeAsStringSync(_headers(server));
   File('$out/vercel.json').writeAsStringSync(_vercel(_headers(server)));
@@ -154,6 +155,15 @@ void _preloadFonts(String out) {
     for (final file in files) '  <link rel="preload" as="fetch" crossorigin href="${Uri.encodeFull(file)}">',
   ].join('\n');
   page.writeAsStringSync(html.replaceFirst(end, '$links\n$end'));
+}
+
+/// The team's page waits without the app's welcome.
+void _dropWelcome(String out) {
+  final page = File('$out/index.html');
+  final html = page.readAsStringSync();
+  const app = 'data-site="app"';
+  if (app.allMatches(html).length != 1) _fail('index.html has changed: the welcome cannot be removed.');
+  page.writeAsStringSync(html.replaceFirst(app, 'data-site="team"'));
 }
 
 /// The `_headers` file that Cloudflare Pages reads.
