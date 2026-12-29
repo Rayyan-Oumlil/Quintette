@@ -290,7 +290,7 @@ void main() {
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     final prefs = await SharedPreferences.getInstance();
-    state = AppState(backend, prefs, openDemo: demo ? () => openDemo(prefs) : null);
+    state = AppState(backend, prefs, openDemo: demo ? ({required inside}) => openDemo(prefs, inside: inside) : null);
     if (light) state.setTheme(ThemeMode.light);
     await tester.pumpWidget(CampusApp(state: state));
     unawaited(state.start());
@@ -479,7 +479,9 @@ void main() {
         expect(tester.takeException()?.toString(), isNull, reason: '$locale $size $scale');
         await tap(tester, l.tryDemo);
         expect(tester.widget<CampusApp>(find.byType(CampusApp)).state.backend, isA<DemoBackend>());
-        expect(find.text(l.start), findsOneWidget);
+        expect(find.text(l.tabGroup), findsOneWidget);
+        expect(find.text(l.demoNext), findsOneWidget);
+        expect(tester.takeException()?.toString(), isNull, reason: '$locale $size $scale');
         expect(server.calls, isEmpty);
         await tester.pumpWidget(const SizedBox());
       }

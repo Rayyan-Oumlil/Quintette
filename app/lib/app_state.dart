@@ -28,7 +28,7 @@ class AppState extends ChangeNotifier {
   final Notifications notifications;
 
   /// For visitors while sign-ups are closed, and the stores' reviewers: see [reviewEmail].
-  final VoidCallback? openDemo;
+  final void Function({required bool inside})? openDemo;
   final SharedPreferences _prefs;
   late final StreamSubscription<void> _signedOut;
   late final StreamSubscription<void> _sessionStarted;

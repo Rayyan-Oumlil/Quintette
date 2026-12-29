@@ -6,6 +6,22 @@ import 'models.dart';
 /// The app without a server, for trying it out and for tests. Every person is
 /// invented and nothing leaves the phone. [advance] moves to the next moment of the week.
 class DemoBackend extends Backend {
+  DemoBackend() : _signedIn = false;
+
+  /// Starts inside the app, past the sign-up.
+  DemoBackend.member()
+      : _signedIn = true,
+        _me = Me(
+          id: 'me',
+          firstName: 'Camille',
+          languages: ['fr', 'en'],
+          interests: ['coffee', 'board_games'],
+          womenOnly: false,
+          onBreak: false,
+          university: 'UQAM',
+          city: _city('montreal'),
+        );
+
   static const code = '123456';
   static const _offset = -300;
 
@@ -25,7 +41,7 @@ class DemoBackend extends Backend {
   /// Set by tests to make the next call fail.
   String? failNext;
 
-  bool _signedIn = false;
+  bool _signedIn;
   Me? _me;
   String _email = '';
 

@@ -61,7 +61,7 @@ class WelcomeScreen extends StatelessWidget {
       ),
       actions: [
         if (demoOnly)
-          AppButton(l.tryDemo, onPressed: openDemo)
+          AppButton(l.tryDemo, onPressed: () => openDemo(inside: true))
         else
           AppButton(l.start, onPressed: () => open(context, const EmailScreen(newAccount: true))),
         AppButton(l.haveAccount,
@@ -98,7 +98,7 @@ class _EmailScreenState extends State<EmailScreen> with Acting {
     }
     final AppState(:backend, :openDemo) = AppScope.read(context);
     if (email == reviewEmail && openDemo != null) {
-      openDemo();
+      openDemo(inside: false);
       return;
     }
     if (widget.newAccount) {

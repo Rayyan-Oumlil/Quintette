@@ -19,7 +19,11 @@ Future<void> main() async {
     await Supabase.initialize(url: supabaseUrl, publishableKey: supabaseKey);
     backend = SupabaseBackend(Supabase.instance.client);
   }
-  final state = AppState(backend, prefs, openDemo: backend is DemoBackend ? null : () => openDemo(prefs));
+  final state = AppState(
+    backend,
+    prefs,
+    openDemo: backend is DemoBackend ? null : ({required inside}) => openDemo(prefs, inside: inside),
+  );
   runApp(CampusApp(state: state));
   await state.start();
 }

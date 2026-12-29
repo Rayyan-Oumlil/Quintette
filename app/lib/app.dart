@@ -12,9 +12,9 @@ import 'theme.dart';
 import 'widgets.dart';
 
 /// Replaces the app on the screen with the demo, until the app is closed. The real
-/// one stays signed out behind it.
-void openDemo(SharedPreferences prefs) =>
-    runApp(CampusApp(key: UniqueKey(), state: AppState(DemoBackend(), prefs)..start()));
+/// one stays signed out behind it. Visitors start inside, reviewers at the sign-up.
+void openDemo(SharedPreferences prefs, {required bool inside}) => runApp(CampusApp(
+    key: UniqueKey(), state: AppState(inside ? DemoBackend.member() : DemoBackend(), prefs)..start()));
 
 class CampusApp extends StatefulWidget {
   const CampusApp({super.key, required this.state});
