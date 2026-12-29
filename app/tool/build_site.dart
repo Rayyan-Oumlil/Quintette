@@ -22,7 +22,7 @@ Future<void> main(List<String> args) async {
   final values = jsonDecode(settings.readAsStringSync()) as Map<String, dynamic>;
   final server = values['SUPABASE_URL'] as String?;
   if (env != 'demo' && server == null) _fail('${settings.path} has no SUPABASE_URL.');
-  if (server != null && !'${values['SUPABASE_PUBLISHABLE_KEY']}'.startsWith('sb_publishable_')) {
+  if (server != null && !_isPublicKey('${values['SUPABASE_PUBLISHABLE_KEY']}')) {
     _fail('${settings.path} must hold the publishable key, never a secret one.');
   }
 
@@ -48,7 +48,33 @@ Future<void> main(List<String> args) async {
   await _addFallbackFonts(out);
   if (hasPolicy) writePrivacyPages('$out/privacy', details);
   File('$out/_headers').writeAsStringSync(_headers(server));
+  File('$out/vercel.json').writeAsStringSync(_vercel(_headers(server)));
   stdout.writeln('Ready: $out');
+}
+
+/// Supabase's publishable key, or the key our own server gives visitors: a token
+/// whose role is `anon`. Anything else could be a secret.
+bool _isPublicKey(String key) {
+  if (key.startsWith('sb_publishable_')) return true;
+  final parts = key.split('.');
+  if (parts.length != 3) return false;
+  final claims = utf8.decode(base64Url.decode(base64Url.normalize(parts[1])));
+  return (jsonDecode(claims) as Map)['role'] == 'anon';
+}
+
+/// The same headers as `_headers`, in the shape Vercel reads.
+String _vercel(String headers) {
+  final rules = <Map<String, Object>>[];
+  for (final line in headers.split('\n')) {
+    if (line.startsWith('/')) {
+      rules.add({'source': line.replaceFirst('*', '(.*)'), 'headers': <Map<String, String>>[]});
+    } else if (line.trim().isNotEmpty) {
+      final colon = line.indexOf(':');
+      (rules.last['headers']! as List<Map<String, String>>)
+          .add({'key': line.substring(0, colon).trim(), 'value': line.substring(colon + 1).trim()});
+    }
+  }
+  return jsonEncode({'headers': rules});
 }
 
 Never _fail(String message) {
