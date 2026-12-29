@@ -21,7 +21,7 @@
 <tr><td>Reports: reason, details, copy of the reported message, our replies and actions</td><td>Protect members</td><td>24 months after the report is closed</td></tr>
 <tr><td>Suspension of your account, if there is one</td><td>Protect members</td><td>When it is lifted. If the account is deleted first, we keep only a scrambled copy of your email. See “Deleting your account”</td></tr>
 <tr><td>Where you are signed in: dates, IP address, type of device or browser</td><td>Keep you signed in and protect accounts</td><td>When you sign out, or when you delete your account</td></tr>
-<tr><td>Technical logs: connections to the server, dates, IP address, email</td><td>Find failures and abuse</td><td>After 30 days at most, even if you delete your account first</td></tr>
+<tr><td>Technical logs: connections to the server, dates, IP address, email</td><td>Find failures and abuse</td><td>The sign-in log, after 30 days. The server’s other logs have a small fixed size: new lines replace the oldest. Deleting your account doesn’t erase them sooner</td></tr>
 <tr><td>Whether you want email reminders</td><td>Follow your choice</td><td>When you delete your account</td></tr>
 <tr><td>iPhone notifications, if you turn them on: the address Apple gives your phone, your choice for the chat, and the date</td><td>Send you these notifications</td><td>When you turn them off, sign out or delete your account, or when Apple tells us the app was removed</td></tr>
 <tr><td>Which kind of email or notification we sent you and when, without its text</td><td>Keep track of what we send</td><td>After 60 days</td></tr>
@@ -62,12 +62,13 @@
 <table>
 <thead><tr><th>Provider</th><th>Role</th><th>Where</th></tr></thead>
 <tbody>
-<tr><td>Supabase</td><td>Database, sign-in, chat</td><td>Database in Canada. Technical logs in Europe. Technical support possible from other countries, including Singapore and the United States</td></tr>
-<tr><td>Cyberimpact</td><td>Sending codes, reminders and account notices by email. It receives your email address, the subject, and the day and time of the meetup. It may see whether you open the email</td><td>Canada. The company is based in Québec</td></tr>
+<tr><td>OVHcloud</td><td>Renting us the server that holds the database, sign-in, chat and logs</td><td>Beauharnois, Québec. The company is based in France</td></tr>
+<tr><td>Resend</td><td>Sending codes, reminders and account notices by email. It receives your email address and the text of the email, which can hold a sign-in code or the day and time of the meetup. It may see whether you open the email</td><td>United States</td></tr>
 <tr><td>Apple</td><td>iPhone notifications, if you turn them on. It receives your phone’s address and the text of the notification, which can hold the day and time of the meetup</td><td>Outside Canada</td></tr>
-<tr><td>Cloudflare</td><td>Hosting the website. It receives your IP address and technical details about your visit</td><td>Mostly the United States and Europe</td></tr>
+<tr><td>Vercel</td><td>Hosting the website. It receives your IP address and technical details about your visit</td><td>United States and other countries. The company is based in the United States</td></tr>
 </tbody>
 </table>
+<p>The person in charge also keeps a backup copy of the database on their own computer, in Québec.</p>
 <p>Our emails and notifications never contain other members’ names, the place of a meetup, a chat message or what a report says.</p>
 <p>So your information may be handled outside Québec and Canada, where other laws apply.</p>
 
@@ -92,7 +93,7 @@
 <p><strong>No longer have the app?</strong> Write to {{email}} from your university address and ask us to delete your Quintette account. We delete it within 30 days.</p>
 <p>There are two exceptions. The first is reports. A report that is still open, or that is about you, is kept until 24 months after it is closed. It is no longer tied to your account, but its text may still mention you. Reports you made that are already closed are erased.</p>
 <p>The second is suspension. If your account is suspended when it is deleted, we keep a scrambled copy of your email, the date of the suspension and the date the copy was made. The copy doesn’t show your address. We use it only so that the suspension still counts if you join again with the same address, to protect members. We erase it after 24 months, or when you join again: the suspension then moves to your new account. If you think a suspension is a mistake, write to {{email}} and ask for a person to review it.</p>
-<p>Technical logs and backup copies erase themselves: logs after 30 days at most, backups after 7 days at most.</p>
+<p>Technical logs and backup copies are not erased at that moment. They go away by themselves: the sign-in log after 30 days, the other logs as new lines replace them, and backups after about two weeks.</p>
 
 <h2>18 or older</h2>
 <p>Quintette is not for anyone under 18. If you think a minor is using it, report it in the app or write to {{email}}.</p>

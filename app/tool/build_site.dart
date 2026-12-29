@@ -77,7 +77,8 @@ String _vercel(String headers) {
           .add({'key': line.substring(0, colon).trim(), 'value': line.substring(colon + 1).trim()});
     }
   }
-  return jsonEncode({'headers': rules});
+  // The policy's links are relative to its folder.
+  return jsonEncode({'trailingSlash': true, 'headers': rules});
 }
 
 Never _fail(String message) {

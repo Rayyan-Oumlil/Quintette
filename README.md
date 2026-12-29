@@ -96,19 +96,18 @@ each change to `main`.
 
 Done:
 
-- [x] Supabase project in Canada (Central), with every migration up to `20261226140000`
+- [x] Own server in Québec (OVHcloud) running Supabase, with every migration up to `20261226140000`
 - [x] Sign-ups limited to university addresses, and closed for now
-- [x] Both sites online on Cloudflare Pages
+- [x] Both sites online on Vercel, rebuilt at each push to `main`
+- [x] The [privacy policy](docs/setup.md#the-privacy-policy) is online
 
 Left:
 
-- [ ] Buy a domain, then connect the email service ([Emails](docs/setup.md#emails)) and check that a test report reaches the team.
+- [ ] Check that a test report reaches the team by email. Emails go through Resend.
 - [ ] Confirm the university addresses marked "Not confirmed" in [supabase/university-domains.md](supabase/university-domains.md).
 - [ ] Have a lawyer review the consent texts and the privacy policy, then write the group rules.
-- [ ] Publish the [privacy policy](docs/setup.md#the-privacy-policy). Only its date is missing.
 - [ ] Visit real public places and add them on the team's page. The ones in `supabase/seed.sql` are invented, for local use only.
 - [ ] Name two people who read reports, link their code apps, and publish a safety address.
-- [ ] Choose the Supabase plan. The free one has no automatic backups.
 - [ ] Check the name's trademark.
 - [ ] Delete the test accounts from the server.
 - [ ] For the phone apps: join the Apple Developer Program, add `ca.campusmeetups://login` to Supabase's Redirect URLs, and connect the [notifications](docs/setup.md#notifications).
