@@ -11,6 +11,11 @@ Nothing here happens on its own, not even after a merge: someone starts each ste
 
 ## Put it online
 
+Since December 29, 2026, both sites are on Vercel (https://quintette.rayyanoumlil.com and
+https://quintette-team.rayyanoumlil.com) and the server is our own. The steps below are for
+putting them on Cloudflare Pages and Supabase's cloud instead. Moving changes who holds
+people's data, so update the privacy policy first.
+
 Two separate websites on [Cloudflare Pages](https://pages.cloudflare.com), free:
 
 | Site | Address (if the name is free) | What it is |
@@ -51,18 +56,15 @@ opens in Safari, not in that Home Screen app, so signing in there needs the six-
 
 ### The privacy policy
 
-Its text is in `app/privacy/fr.html` and `en.html`. It is not online yet. To see it, with
-what is missing marked: `dart run tool/privacy_page.dart`, in `app/`.
+Its text is in `app/privacy/fr.html` and `en.html`. It is online with the app, at
+`/privacy/fr/` and `/privacy/en/`. To see a change first: `dart run tool/privacy_page.dart`, in `app/`.
 
-To publish it:
+Who runs Quintette, the address that answers privacy and safety questions, and the date of the
+last change are in `app/privacy/details.json`. Change the date with the text. The page's address
+is `PRIVACY_URL` in `app/env/live.json`.
 
-1. In `app/privacy/details.json`, check who runs Quintette and the address that answers privacy
-   and safety questions, and set the date the policy takes effect (`2027-01-31`).
-2. Add `"PRIVACY_URL": "https://quintette.pages.dev/privacy/{lang}"` to `app/env/live.json`.
-3. Publish the `app` site, and make new phone builds. The build stops if a detail is missing.
-
-Apple and Google ask for a policy address: give them `/privacy/en`. For Google's account
-deletion address, give `/privacy/en#delete`. When someone asks by email to be deleted, check
+Apple and Google ask for a policy address: give them `/privacy/en/`. For Google's account
+deletion address, give `/privacy/en/#delete`. When someone asks by email to be deleted, check
 that they wrote from their account's address, then run in the SQL editor:
 
 ```

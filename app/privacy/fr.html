@@ -21,7 +21,7 @@
 <tr><td>Signalements : raison, détails, copie du message signalé, nos réponses et nos actions</td><td>Protéger les membres</td><td>24 mois après la fermeture du signalement</td></tr>
 <tr><td>Suspension de ton compte, s’il y en a une</td><td>Protéger les membres</td><td>Quand elle est levée. Si le compte est supprimé avant, on garde seulement une copie brouillée de ton courriel. Voir « Supprimer ton compte »</td></tr>
 <tr><td>Tes connexions ouvertes : dates, adresse IP, type d’appareil ou de navigateur</td><td>Te garder connecté et protéger les comptes</td><td>Quand tu te déconnectes, ou à la suppression de ton compte</td></tr>
-<tr><td>Journaux techniques : connexions au serveur, dates, adresse IP, courriel</td><td>Trouver les pannes et les abus</td><td>Après 30 jours au plus, même si ton compte est supprimé avant</td></tr>
+<tr><td>Journaux techniques : connexions au serveur, dates, adresse IP, courriel</td><td>Trouver les pannes et les abus</td><td>Le journal des connexions, après 30 jours. Les autres journaux du serveur ont une petite taille fixe : les nouvelles lignes remplacent les plus anciennes. Supprimer ton compte ne les efface pas plus tôt</td></tr>
 <tr><td>Ton choix de recevoir ou non des rappels par courriel</td><td>Respecter ce choix</td><td>À la suppression de ton compte</td></tr>
 <tr><td>Notifications sur iPhone, si tu les actives : l’adresse qu’Apple donne à ton téléphone, ton choix pour la discussion et la date</td><td>T’envoyer ces notifications</td><td>Quand tu les désactives, te déconnectes ou supprimes ton compte, ou quand Apple nous dit que l’app est désinstallée</td></tr>
 <tr><td>Le type de courriel ou de notification envoyé et la date, sans le texte</td><td>Faire le suivi des envois</td><td>Après 60 jours</td></tr>
@@ -62,12 +62,13 @@
 <table>
 <thead><tr><th>Fournisseur</th><th>Rôle</th><th>Où</th></tr></thead>
 <tbody>
-<tr><td>Supabase</td><td>Base de données, connexion, discussion</td><td>Base de données au Canada. Journaux techniques en Europe. Soutien technique possible depuis d’autres pays, dont Singapour et les États-Unis</td></tr>
-<tr><td>Cyberimpact</td><td>Envoi des codes, des rappels et des avis de compte par courriel. Reçoit ton adresse courriel, l’objet du message, et le jour et l’heure de la sortie. Peut voir si tu ouvres le courriel</td><td>Au Canada. L’entreprise est établie au Québec</td></tr>
+<tr><td>OVHcloud</td><td>Location du serveur où se trouvent la base de données, la connexion, la discussion et les journaux</td><td>Beauharnois, au Québec. L’entreprise est établie en France</td></tr>
+<tr><td>Resend</td><td>Envoi des codes, des rappels et des avis de compte par courriel. Reçoit ton adresse courriel et le texte du message, qui peut contenir un code de connexion ou le jour et l’heure de la sortie. Peut voir si tu ouvres le courriel</td><td>Aux États-Unis</td></tr>
 <tr><td>Apple</td><td>Notifications sur iPhone, si tu les actives. Reçoit l’adresse de ton téléphone et le texte de la notification, qui peut contenir le jour et l’heure de la sortie</td><td>À l’extérieur du Canada</td></tr>
-<tr><td>Cloudflare</td><td>Hébergement du site web. Reçoit ton adresse IP et des détails techniques sur ta visite</td><td>Surtout aux États-Unis et en Europe</td></tr>
+<tr><td>Vercel</td><td>Hébergement du site web. Reçoit ton adresse IP et des détails techniques sur ta visite</td><td>Aux États-Unis et dans d’autres pays. L’entreprise est établie aux États-Unis</td></tr>
 </tbody>
 </table>
+<p>La personne responsable garde aussi une copie de sauvegarde de la base de données sur son ordinateur, au Québec.</p>
 <p>Nos courriels et nos notifications ne contiennent jamais le nom des autres membres, le lieu d’une sortie, un message de la discussion ou le contenu d’un signalement.</p>
 <p>Tes renseignements peuvent donc être traités à l’extérieur du Québec et du Canada, où d’autres lois s’appliquent.</p>
 
@@ -92,7 +93,7 @@
 <p><strong>Tu n’as plus l’app?</strong> Écris à {{email}} depuis ton adresse universitaire et demande la suppression de ton compte Quintette. On le supprime dans les 30 jours.</p>
 <p>Il y a deux exceptions. La première : les signalements. Un signalement encore ouvert, ou qui te concerne, est gardé jusqu’à 24 mois après sa fermeture. Il n’est plus lié à ton compte, mais son texte peut encore parler de toi. Les signalements que tu as faits et qui sont déjà fermés sont effacés.</p>
 <p>La deuxième : la suspension. Si ton compte est suspendu au moment où il est supprimé, on garde une copie brouillée de ton courriel, la date de la suspension et la date de la copie. La copie ne montre pas ton adresse. Elle sert seulement à ce que la suspension compte encore si tu reviens avec la même adresse, pour protéger les membres. On l’efface après 24 mois, ou quand tu te réinscris : la suspension passe alors à ton nouveau compte. Si tu crois qu’une suspension est une erreur, écris à {{email}} et demande qu’une personne la revoie.</p>
-<p>Les journaux techniques et les copies de sauvegarde s’effacent d’eux-mêmes : les journaux après 30 jours au plus, les copies après 7 jours au plus.</p>
+<p>Les journaux techniques et les copies de sauvegarde ne sont pas effacés à ce moment. Ils disparaissent d’eux-mêmes : le journal des connexions après 30 jours, les autres journaux à mesure que de nouvelles lignes les remplacent, et les copies de sauvegarde après environ deux semaines.</p>
 
 <h2>18 ans ou plus</h2>
 <p>Quintette n’est pas pour les moins de 18 ans. Si tu penses qu’une personne mineure l’utilise, signale-le dans l’app ou écris à {{email}}.</p>

@@ -13,6 +13,10 @@ void main() {
     expect(privacyBlanks({}), hasLength(3));
   });
 
+  test('nothing is missing from the published policy', () {
+    expect(privacyBlanks(readPrivacyDetails()), isEmpty);
+  });
+
   for (final (language, date) in [('fr', '1er février 2027'), ('en', 'February 1, 2027')]) {
     test('the $language page is filled in', () {
       final text = File('privacy/$language.html').readAsStringSync();
