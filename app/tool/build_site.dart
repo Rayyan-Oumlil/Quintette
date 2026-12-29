@@ -11,6 +11,7 @@ import 'privacy_page.dart';
 const _entryPoints = {'app': 'lib/main.dart', 'team': 'lib/admin/main.dart'};
 const _fontHost = 'https://fonts.gstatic.com/s/';
 const _fontFolder = 'fallback-fonts';
+const _load = '_flutter.loader.load({';
 
 Future<void> main(List<String> args) async {
   if (args.length != 2 || !_entryPoints.containsKey(args[0])) {
@@ -46,6 +47,8 @@ Future<void> main(List<String> args) async {
   if (await flutter.exitCode != 0) _fail('The build failed.');
 
   await _addFallbackFonts(out);
+  _nameEngineFolder(out);
+  _preloadFonts(out);
   if (hasPolicy) writePrivacyPages('$out/privacy', details);
   File('$out/_headers').writeAsStringSync(_headers(server));
   File('$out/vercel.json').writeAsStringSync(_vercel(_headers(server)));
@@ -96,10 +99,9 @@ Future<void> _addFallbackFonts(String out) async {
 
   final bootstrap = File('$out/flutter_bootstrap.js');
   final script = bootstrap.readAsStringSync();
-  const load = '_flutter.loader.load({';
-  if (load.allMatches(script).length != 1) _fail('flutter_bootstrap.js has changed: fallback fonts cannot be set.');
+  if (_load.allMatches(script).length != 1) _fail('flutter_bootstrap.js has changed: fallback fonts cannot be set.');
   bootstrap.writeAsStringSync(
-    script.replaceFirst(load, '$load\n  config: { fontFallbackBaseUrl: "$_fontFolder/" },'),
+    script.replaceFirst(_load, '$_load\n  config: { fontFallbackBaseUrl: "$_fontFolder/" },'),
   );
 
   final client = HttpClient()..findProxy = HttpClient.findProxyFromEnvironment;
@@ -116,6 +118,41 @@ Future<void> _addFallbackFonts(String out) async {
 
   await Future.wait([for (var i = 0; i < 16; i++) worker()]);
   client.close();
+}
+
+/// Puts the version in the name of the drawing engine's folder, by far the largest
+/// download, so browsers can keep it for good and still get the next one.
+void _nameEngineFolder(String out) {
+  final bootstrap = File('$out/flutter_bootstrap.js');
+  final script = bootstrap.readAsStringSync();
+  final revision = RegExp(r'"engineRevision":"([0-9a-f]{40})"').firstMatch(script)?[1];
+  const config = 'config: {';
+  if (revision == null || config.allMatches(script).length != 1) {
+    _fail('flutter_bootstrap.js has changed: the engine folder cannot be named.');
+  }
+  final folder = 'canvaskit-${revision.substring(0, 12)}';
+  Directory('$out/canvaskit').renameSync('$out/$folder');
+  bootstrap.writeAsStringSync(script.replaceFirst(config, '$config canvasKitBaseUrl: "$folder/",'));
+}
+
+/// The app asks for its fonts only once it runs, and draws nothing before they arrive.
+/// This has the browser fetch them alongside the rest.
+void _preloadFonts(String out) {
+  const manifest = 'assets/FontManifest.json';
+  final families = jsonDecode(File('$out/$manifest').readAsStringSync()) as List;
+  final files = [
+    manifest,
+    for (final family in families)
+      for (final font in (family as Map)['fonts'] as List) 'assets/${(font as Map)['asset']}',
+  ];
+  final page = File('$out/index.html');
+  final html = page.readAsStringSync();
+  const end = '</head>';
+  if (end.allMatches(html).length != 1) _fail('index.html has changed: fonts cannot be preloaded.');
+  final links = [
+    for (final file in files) '  <link rel="preload" as="fetch" crossorigin href="${Uri.encodeFull(file)}">',
+  ].join('\n');
+  page.writeAsStringSync(html.replaceFirst(end, '$links\n$end'));
 }
 
 /// The `_headers` file that Cloudflare Pages reads.
@@ -148,5 +185,11 @@ String _headers(String? server) {
 
 /$_fontFolder/*
   Cache-Control: public, max-age=31536000, immutable
+
+/canvaskit-*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/fonts/*
+  Cache-Control: public, max-age=604800
 ''';
 }
