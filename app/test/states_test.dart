@@ -26,6 +26,7 @@ class FakeBackend extends Backend {
   List<Message> chat = [];
   List<Report> reports = [];
   bool offline = false;
+  bool open = true;
   int groupLoads = 0;
   final calls = <String>[];
 
@@ -53,6 +54,12 @@ class FakeBackend extends Backend {
   Future<void> setLocale(String locale) async {}
   @override
   Future<void> signOut() async => _check();
+  @override
+  Future<bool> signupsOpen() async {
+    _check();
+    return open;
+  }
+
   @override
   Future<bool> isUniversityEmail(String email) async {
     calls.add('check $email');
@@ -455,7 +462,40 @@ void main() {
     }
   });
 
-  testWidgets('any other address, or the website, asks the server', (tester) async {
+  testWidgets('while sign-ups are closed, the first screen says so and offers the demo', (tester) async {
+    for (final locale in ['fr', 'en']) {
+      for (final (size, scale) in [
+        (const Size(390, 844), 1.0),
+        (const Size(320, 568), 1.0),
+        (const Size(320, 568), 2.0),
+        (const Size(1440, 900), 1.0),
+      ]) {
+        final server = FakeBackend()..open = false;
+        final l = await launch(tester, server, tab: 2, demo: true, locale: locale, size: size, scale: scale);
+        await tap(tester, l.signOut);
+        expect(find.text(l.signupsNotOpen), findsOneWidget);
+        expect(find.text(l.start), findsNothing);
+        expect(find.text(l.haveAccount), findsOneWidget);
+        expect(tester.takeException()?.toString(), isNull, reason: '$locale $size $scale');
+        await tap(tester, l.tryDemo);
+        expect(tester.widget<CampusApp>(find.byType(CampusApp)).state.backend, isA<DemoBackend>());
+        expect(find.text(l.start), findsOneWidget);
+        expect(server.calls, isEmpty);
+        await tester.pumpWidget(const SizedBox());
+      }
+    }
+  });
+
+  testWidgets('without an answer about sign-ups, the first screen stays as it was', (tester) async {
+    final server = FakeBackend();
+    final l = await launch(tester, server, tab: 2, demo: true);
+    server.offline = true;
+    await tap(tester, l.signOut);
+    expect(find.text(l.start), findsOneWidget);
+    expect(find.text(l.tryDemo), findsNothing);
+  });
+
+  testWidgets('any other address, or an app without a demo, asks the server', (tester) async {
     for (final (demo, email) in [(true, 'review@quintette.example.com'), (false, reviewEmail)]) {
       final server = FakeBackend();
       final l = await launch(tester, server, tab: 2, demo: demo);

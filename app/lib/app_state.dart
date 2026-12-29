@@ -27,7 +27,7 @@ class AppState extends ChangeNotifier {
   final Backend backend;
   final Notifications notifications;
 
-  /// For the stores' reviewers, in the phone app only: see [reviewEmail].
+  /// For visitors while sign-ups are closed, and the stores' reviewers: see [reviewEmail].
   final VoidCallback? openDemo;
   final SharedPreferences _prefs;
   late final StreamSubscription<void> _signedOut;
@@ -39,6 +39,9 @@ class AppState extends ChangeNotifier {
   late ThemeMode themeMode;
 
   Stage stage = Stage.loading;
+
+  /// True once the server has said that it takes no new accounts.
+  bool signupsClosed = false;
   Me? me;
   List<Slot>? week;
   List<Group>? groups;
@@ -48,8 +51,11 @@ class AppState extends ChangeNotifier {
   /// Consents ticked before the code was sent, kept until the profile is saved.
   Set<String> consents = {};
 
+  bool _disposed = false;
+
   @override
   void dispose() {
+    _disposed = true;
     _signedOut.cancel();
     _sessionStarted.cancel();
     notifications.dispose();
@@ -153,6 +159,17 @@ class AppState extends ChangeNotifier {
     consents = {};
     notifications.stop().ignore();
     notifyListeners();
+    _checkSignups().ignore();
+  }
+
+  Future<void> _checkSignups() async {
+    try {
+      signupsClosed = !await backend.signupsOpen();
+    } on BackendException {
+      // Unknown: the sign-up itself will say so, as before.
+      return;
+    }
+    if (!_disposed) notifyListeners();
   }
 }
 

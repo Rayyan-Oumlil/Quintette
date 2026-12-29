@@ -4,6 +4,8 @@
   "switchLanguageLabel": "Passer en français",
   "welcomeTitle": "There’s a seat for you.",
   "welcomeBody": "A small group, a time, a place. All you have to do is show up.",
+  "signupsNotOpen": "A small group, a time, a place. Sign-ups are not open yet, but you can try the app with invented people.",
+  "tryDemo": "Try the demo",
   "start": "Get started",
   "haveAccount": "I already have an account",
   "back": "Back",

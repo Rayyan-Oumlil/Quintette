@@ -23,6 +23,13 @@ class L10nFr extends L10n {
       'Un petit groupe, une heure, un lieu. Tu n’as qu’à venir.';
 
   @override
+  String get signupsNotOpen =>
+      'Un petit groupe, une heure, un lieu. Les inscriptions ne sont pas encore ouvertes, mais tu peux essayer l’app avec des personnes inventées.';
+
+  @override
+  String get tryDemo => 'Essayer la démo';
+
+  @override
   String get start => 'Commencer';
 
   @override

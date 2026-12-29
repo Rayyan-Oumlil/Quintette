@@ -19,6 +19,8 @@ class WelcomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = L10n.of(context);
+    final AppState(:signupsClosed, :openDemo) = AppScope.of(context);
+    final demoOnly = signupsClosed && openDemo != null;
     final screen = MediaQuery.sizeOf(context);
     // The words need about 330 at the bottom. The table hangs just above them.
     final table = min(620.0, screen.height * 0.75);
@@ -58,11 +60,14 @@ class WelcomeScreen extends StatelessWidget {
         ),
       ),
       actions: [
-        AppButton(l.start, onPressed: () => open(context, const EmailScreen(newAccount: true))),
+        if (demoOnly)
+          AppButton(l.tryDemo, onPressed: openDemo)
+        else
+          AppButton(l.start, onPressed: () => open(context, const EmailScreen(newAccount: true))),
         AppButton(l.haveAccount,
             kind: ButtonKind.text, onPressed: () => open(context, const EmailScreen(newAccount: false))),
       ],
-      children: [ScreenTitle(l.welcomeTitle, size: 50), SupportText(l.welcomeBody)],
+      children: [ScreenTitle(l.welcomeTitle, size: 50), SupportText(demoOnly ? l.signupsNotOpen : l.welcomeBody)],
     );
   }
 }

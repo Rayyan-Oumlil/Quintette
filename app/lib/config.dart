@@ -11,7 +11,7 @@ const supabaseKey = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
 /// the native project files, and the whole of it in Supabase's redirect addresses.
 const appLink = 'ca.campusmeetups://login';
 
-/// Typed instead of a university address, it opens the demo in the phone app. The
+/// Typed instead of a university address, it opens the demo. The
 /// stores' reviewers need a way in, and this one has only invented people: it never
 /// reaches the server. No one can own an address that ends in .example.
 const reviewEmail = 'review@quintette.example';

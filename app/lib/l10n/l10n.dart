@@ -118,6 +118,18 @@ abstract class L10n {
   /// **'Un petit groupe, une heure, un lieu. Tu n’as qu’à venir.'**
   String get welcomeBody;
 
+  /// No description provided for @signupsNotOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un petit groupe, une heure, un lieu. Les inscriptions ne sont pas encore ouvertes, mais tu peux essayer l’app avec des personnes inventées.'**
+  String get signupsNotOpen;
+
+  /// No description provided for @tryDemo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essayer la démo'**
+  String get tryDemo;
+
   /// No description provided for @start.
   ///
   /// In fr, this message translates to:

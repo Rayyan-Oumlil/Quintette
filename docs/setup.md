@@ -96,7 +96,7 @@ Google Play needs a developer account (US$25 once) and a permanent signing key, 
 The app IDs can't change after the first upload to a store. The version people see is in
 `app/pubspec.yaml`.
 
-Apple's and Google's reviewers have no university address. In the phone app, typing
+Apple's and Google's reviewers have no university address. Typing
 `review@quintette.example` instead of one opens the demo, with invented people and the code
 `123456`. It never reaches the server, so it gets no one past the university check. Closing
 the app brings back the real one. Give reviewers that address and code. Apple asks to agree

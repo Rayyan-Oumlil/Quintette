@@ -4,6 +4,8 @@
   "switchLanguageLabel": "Switch to English",
   "welcomeTitle": "Une place t’attend.",
   "welcomeBody": "Un petit groupe, une heure, un lieu. Tu n’as qu’à venir.",
+  "signupsNotOpen": "Un petit groupe, une heure, un lieu. Les inscriptions ne sont pas encore ouvertes, mais tu peux essayer l’app avec des personnes inventées.",
+  "tryDemo": "Essayer la démo",
   "start": "Commencer",
   "haveAccount": "J’ai déjà un compte",
   "back": "Retour",

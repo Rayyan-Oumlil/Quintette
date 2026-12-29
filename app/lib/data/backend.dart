@@ -26,6 +26,8 @@ abstract class Backend {
 
   DateTime now() => DateTime.now();
 
+  /// Whether new accounts can be created at all.
+  Future<bool> signupsOpen();
   Future<bool> isUniversityEmail(String email);
   Future<void> sendCode(String email, {required bool newAccount});
   Future<void> verifyCode(String email, String code);

@@ -23,6 +23,13 @@ class L10nEn extends L10n {
       'A small group, a time, a place. All you have to do is show up.';
 
   @override
+  String get signupsNotOpen =>
+      'A small group, a time, a place. Sign-ups are not open yet, but you can try the app with invented people.';
+
+  @override
+  String get tryDemo => 'Try the demo';
+
+  @override
   String get start => 'Get started';
 
   @override

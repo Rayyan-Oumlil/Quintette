@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../config.dart';
@@ -57,6 +58,13 @@ class SupabaseBackend extends Backend {
   /// Links that failed arrive as errors. The person can then ask for a new one.
   Stream<void> _authEvents(AuthChangeEvent event) =>
       _client.auth.onAuthStateChange.handleError((_) {}).where((s) => s.event == event).map((_) {});
+
+  @override
+  Future<bool> signupsOpen() => guardBackend(() async {
+        final reply = await http.get(Uri.parse('$supabaseUrl/auth/v1/settings'), headers: {'apikey': supabaseKey});
+        if (reply.statusCode != 200) throw BackendException('unknown');
+        return (jsonDecode(reply.body) as Map)['disable_signup'] != true;
+      });
 
   @override
   Future<bool> isUniversityEmail(String email) async =>
