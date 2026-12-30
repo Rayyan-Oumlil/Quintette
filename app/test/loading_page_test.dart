@@ -15,6 +15,8 @@ void main() {
       final pitch = '${(words['welcomeBody'] as String).split('.').first}.';
       expect(words['signupsNotOpen'], startsWith(pitch));
       expect(script, contains("pitch: '$pitch'"));
+      // The rest is there unseen, so the title does not move when the app takes over.
+      expect(script, contains("rest: '${(words['signupsNotOpen'] as String).substring(pitch.length)}'"));
     });
   }
 

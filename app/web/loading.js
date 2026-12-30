@@ -17,13 +17,19 @@
   }
   const words = language.startsWith('en')
     ? { title: 'There’s a seat for you.', pitch: 'A small group, a time, a place.',
+        rest: ' Sign-ups are not open yet, but you can try the app with invented people.',
         loading: 'Loading…', slow: 'Your connection is slow. Still loading…', failed: 'The app could not open.', retry: 'Try again' }
     : { title: 'Une place t’attend.', pitch: 'Un petit groupe, une heure, un lieu.',
+        rest: ' Les inscriptions ne sont pas encore ouvertes, mais tu peux essayer l’app avec des personnes inventées.',
         loading: 'Chargement…', slow: 'Ta connexion est lente. Ça charge encore…', failed: 'L’app n’a pas pu s’ouvrir.', retry: 'Réessayer' };
   if (visitor) {
     screen.classList.add('welcome');
     title.textContent = words.title;
-    pitch.textContent = words.pitch;
+    // While sign-ups are closed the app says more here. That text is laid out unseen, so the
+    // title is already where the app will put it. Remove it when sign-ups open.
+    const rest = document.createElement('span');
+    rest.textContent = words.rest;
+    pitch.replaceChildren(words.pitch, rest);
   }
   status.textContent = words.loading;
   retry.textContent = words.retry;

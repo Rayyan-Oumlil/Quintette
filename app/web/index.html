@@ -58,6 +58,7 @@
       font-family: 'Bricolage Grotesque'; font-weight: 700; font-display: swap;
       src: url(assets/fonts/BricolageGrotesque_700Bold.ttf);
     }
+    @font-face { font-family: 'Inter'; src: url(assets/fonts/Inter_400Regular.ttf); font-display: swap; }
     html, body { margin: 0; background: #0B1517; }
     #loading {
       position: fixed; inset: 0; z-index: 1; box-sizing: border-box; padding: 24px; overflow: hidden;
@@ -90,7 +91,8 @@
       top: min(0px, calc(100vh - 340px - var(--table) * 1.055)); width: var(--table); height: var(--table);
     }
     #loading.welcome h1 { margin: 0 0 12px; font: 700 50px/1.03 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -.035em; }
-    #loading.welcome .pitch { min-height: 50px; color: #A9BCBE; }
+    #loading.welcome .pitch { font: 17px/1.35 'Inter', system-ui, sans-serif; color: #A9BCBE; }
+    .welcome .pitch span { visibility: hidden; }
     .welcome [role=status] { box-sizing: border-box; width: 100%; margin: 16px 0 54px !important; padding: 12px; border-radius: 29px; background: #152427; text-align: center; }
     #loading.welcome button { margin-top: -42px; }
     @media (max-width: 349px) { #loading.welcome h1 { font-size: 42.5px; } }

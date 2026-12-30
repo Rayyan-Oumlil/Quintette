@@ -32,7 +32,8 @@ Before the first time:
 2. In GitHub, under **Settings > Secrets and variables > Actions**, add the secrets
    `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 3. In Supabase, turn off **Allow new users to sign up** (Authentication settings) until
-   students may join. The app then says that sign-ups are not open yet.
+   students may join. The app then says that sign-ups are not open yet. When you turn it back
+   on, delete `rest` from `app/web/loading.js`: it keeps room for that longer sentence.
 
 After it, use the addresses Cloudflare shows. If a name was taken, it adds letters to it.
 
