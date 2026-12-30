@@ -9,17 +9,19 @@ students have joined, and sign-ups are closed.
 
 ## See it
 
-The demo, with invented people, shown here in French: sign-up, the week, the group and
-the chat.
+**[Try the demo](https://quintette.rayyanoumlil.com)** in your browser. It uses invented
+people, and sign-ups are closed.
+
+The same demo, shown here in French: the week, the table and the chat.
 
 <p align="center">
-  <img src="docs/media/demo.gif" width="320" alt="Walkthrough of the app: signing up, choosing a time, meeting the group and writing in its chat">
+  <img src="docs/media/demo.gif" width="320" alt="Walkthrough of the demo: choosing a time, meeting the table and writing in its chat">
   <br>
   <a href="docs/media/demo.mp4">Watch it as a video (MP4)</a>
 </p>
 
 <p align="center">
-  <img src="docs/media/welcome.png" width="200" alt="Welcome screen">
+  <img src="docs/media/welcome.png" width="200" alt="Welcome screen, saying that sign-ups are not open yet and offering the demo">
   <img src="docs/media/week.png" width="200" alt="Choosing a time and an activity for the week">
   <img src="docs/media/invitation.png" width="200" alt="Invitation to a table with the group">
   <img src="docs/media/chat.png" width="200" alt="The group chat">
@@ -29,7 +31,7 @@ the chat.
 | --- | --- |
 | `app/` | The Flutter app for iPhone, Android and the web, and the team's page |
 | `supabase/` | The database (tables, access rules, weekly matching), emails, notifications, and tests |
-| `.github/workflows/` | The checks, and the runs that publish the sites and build the phone apps |
+| `.github/workflows/` | The checks, the setup of emails and notifications, the phone builds, and a publish to Cloudflare if wanted |
 | [campus-meetups-spec.md](campus-meetups-spec.md) | What the product is, its rules and its limits |
 | [docs/how-it-works.md](docs/how-it-works.md) | The weekly cycle, the team's page, what is deleted and when |
 | [docs/setup.md](docs/setup.md) | Putting it online and on phones, emails, notifications |
@@ -82,15 +84,12 @@ each change to `main`.
 
 ## Pick it up again
 
-1. Open the project in the [Supabase dashboard](https://supabase.com/dashboard). A free
-   project is paused after about a week with little use, and can be
-   [resumed for one year](https://supabase.com/docs/guides/platform/free-project-pausing).
-   After that, make a new one from `supabase/migrations`.
-2. In GitHub, add the Cloudflare secrets again before publishing
-   ([Put it online](docs/setup.md#put-it-online)). The Cloudflare key made in 2026 stops
-   working on December 25, 2027.
-3. Run the tests above, then update Flutter and the packages if needed.
-4. Set new dates in the spec, and go through the list below.
+1. The sites are on Vercel and are rebuilt at each push to `main`. The server is our own
+   (OVHcloud, Québec) and runs Supabase: apply new files in `supabase/migrations` to it
+   before publishing the matching sites. [Put it online](docs/setup.md#put-it-online) also
+   describes Cloudflare Pages and Supabase's cloud, as another way.
+2. Run the tests above, then update Flutter and the packages if needed.
+3. Set new dates in the spec, and go through the list below.
 
 ## Before real people use it
 
