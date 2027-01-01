@@ -13,6 +13,7 @@ dart run tool/build_site.dart "$SITE" live
 mkdir -p .vercel/output
 cp -r "build/site/$SITE" .vercel/output/static
 rm .vercel/output/static/_headers .vercel/output/static/vercel.json
+cat tool/vercel_analytics.js >> .vercel/output/static/loading.js
 node -e '
 const { headers } = JSON.parse(require("fs").readFileSync(process.argv[1]));
 const routes = headers.map((rule) => ({
